@@ -8754,3 +8754,8757 @@ Topics:
 - Interview questions and answers
 
 ---
+
+# Module 3: Strings and Arrays in Java
+
+## Author: Nilesh Rathod
+
+## Objective
+
+Understand Strings and Arrays in Java from beginner to advanced level, including memory management, internal implementation, important methods, data structures, algorithms, coding problems and real-world Spring Boot applications.
+
+---
+
+# Table of Contents
+
+1. Introduction to String
+2. String Creation
+3. String Memory Management
+4. String Constant Pool
+5. String Immutability
+6. String Internal Working
+7. String Comparison
+8. String Class Methods
+9. StringBuilder
+10. StringBuffer
+11. String vs StringBuilder vs StringBuffer
+12. StringTokenizer
+13. StringJoiner
+14. Regular Expressions
+15. String Formatting
+16. Text Blocks
+17. Introduction to Arrays
+18. Array Declaration and Initialization
+19. Array Memory Management
+20. Types of Arrays
+21. Multidimensional Arrays
+22. Jagged Arrays
+23. Arrays Utility Class
+24. Array Copying
+25. Arrays vs Collections
+26. Searching Algorithms
+27. Sorting Algorithms
+28. Two Pointer Technique
+29. Sliding Window Technique
+30. Prefix Sum Technique
+31. Kadane's Algorithm
+32. Hashing Technique
+33. Time and Space Complexity
+34. 50 Coding Programs
+35. Spring Boot Project Examples
+36. 100 Interview Questions and Answers
+37. Revision Checklist
+
+---
+
+# PART 1: STRINGS IN JAVA
+
+---
+
+# 1. Introduction to String
+
+## Definition
+
+A String in Java is an immutable object that represents a sequence of characters.
+
+The String class belongs to the java.lang package and is automatically available in every Java program.
+
+A String can contain letters, numbers, spaces, symbols and Unicode characters.
+
+## Example
+
+```java
+String name = "Nilesh Rathod";
+String language = "Java";
+String message = "Welcome to Java Development";
+```
+
+## String Class Declaration
+
+Conceptually:
+
+```java
+public final class String
+        implements java.io.Serializable,
+                   Comparable<String>,
+                   CharSequence {
+
+    // Internal fields and methods
+}
+```
+
+Modern Java also implements Constable and ConstantDesc.
+
+## Important Characteristics
+
+- String is a reference type.
+- String is immutable.
+- String is a final class.
+- String objects support Unicode text.
+- String literals can be shared through the String Constant Pool.
+- String implements Comparable.
+- String implements CharSequence.
+- String supports logical equality through equals().
+- String objects can be safely shared because their contents cannot change.
+- String provides numerous text-processing methods.
+
+## Real-World Applications
+
+- Usernames
+- Password input
+- Email addresses
+- Mobile numbers
+- JWT tokens
+- JSON data
+- Database queries
+- REST API responses
+- File paths
+- Search functionality
+- Form validation
+- Notification messages
+
+---
+
+# 2. String Creation
+
+Java provides several ways to create Strings.
+
+## 2.1 Using String Literal
+
+```java
+String s1 = "Java";
+String s2 = "Java";
+```
+
+String literals are interned.
+
+Both references normally point to the same canonical String object.
+
+```java
+System.out.println(s1 == s2);
+```
+
+Output:
+
+```text
+true
+```
+
+## 2.2 Using new Keyword
+
+```java
+String s1 = new String("Java");
+String s2 = new String("Java");
+```
+
+Each new expression creates a distinct String object.
+
+```java
+System.out.println(s1 == s2);
+System.out.println(s1.equals(s2));
+```
+
+Output:
+
+```text
+false
+true
+```
+
+## 2.3 Using Character Array
+
+```java
+char[] characters = {'J', 'a', 'v', 'a'};
+
+String text = new String(characters);
+
+System.out.println(text);
+```
+
+Output:
+
+```text
+Java
+```
+
+## 2.4 Using Byte Array
+
+```java
+import java.nio.charset.StandardCharsets;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        byte[] bytes = {74, 97, 118, 97};
+
+        String text = new String(
+                bytes,
+                StandardCharsets.UTF_8
+        );
+
+        System.out.println(text);
+    }
+}
+```
+
+Output:
+
+```text
+Java
+```
+
+Always specify the character encoding when converting external byte data into text.
+
+## 2.5 Using StringBuilder
+
+```java
+StringBuilder builder = new StringBuilder("Java");
+
+String text = builder.toString();
+```
+
+## 2.6 Using StringBuffer
+
+```java
+StringBuffer buffer = new StringBuffer("Java");
+
+String text = buffer.toString();
+```
+
+## 2.7 Using valueOf()
+
+```java
+String number = String.valueOf(100);
+
+String result = String.valueOf(true);
+
+String decimal = String.valueOf(10.5);
+```
+
+## 2.8 Using join()
+
+```java
+String skills = String.join(
+        ", ",
+        "Java",
+        "Spring Boot",
+        "React"
+);
+
+System.out.println(skills);
+```
+
+Output:
+
+```text
+Java, Spring Boot, React
+```
+
+---
+
+# 3. String Memory Management
+
+## Definition
+
+String memory management refers to how String objects, their internal data and references are allocated, shared and reclaimed by the JVM.
+
+## JVM Memory Areas
+
+| Memory Area | Purpose |
+|---|---|
+| Heap | Stores objects and arrays |
+| JVM Stack | Stores method frames and local variables |
+| Metaspace | Stores class metadata in HotSpot |
+| String Constant Pool | Maintains canonical interned String references |
+| PC Register | Tracks thread instruction execution |
+| Native Method Stack | Supports native method execution |
+
+## Example
+
+```java
+String name = "Java";
+```
+
+Conceptual representation:
+
+```text
+Method Frame                  Heap
+
+name -----------------------> String Object
+                               "Java"
+                               Interned
+```
+
+## Example With new
+
+```java
+String s1 = "Java";
+String s2 = new String("Java");
+```
+
+```text
+References                   Heap
+
+s1 ------------------------> Interned String
+                             "Java"
+
+s2 ------------------------> Distinct String
+                             "Java"
+```
+
+The two String objects may share internal immutable storage depending on the implementation.
+
+## Important Notes
+
+- String objects are stored in the heap.
+- Local reference variables belong conceptually to method frames.
+- The String pool is not a separate JVM runtime memory area.
+- In modern HotSpot JVMs, interned String objects reside in the heap.
+- JVM optimizations can change physical allocation details.
+- Unreachable String objects can become eligible for garbage collection.
+- Interning does not necessarily keep every String alive forever.
+
+---
+
+# 4. String Constant Pool
+
+## Definition
+
+The String Constant Pool, also called the String Intern Pool, is a JVM-managed mechanism that maintains canonical String objects for equal interned String values.
+
+Its main purpose is to support String sharing and reduce unnecessary duplication.
+
+## Internal Working
+
+```text
+String literal encountered
+          |
+          v
+Resolve canonical String
+          |
+          +-- Already interned?
+          |       |
+          |       +-- Yes: Use existing reference
+          |
+          +-- No: Establish canonical String
+                  |
+                  v
+             Return reference
+```
+
+## Example
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        String s1 = "Java";
+        String s2 = "Java";
+        String s3 = "Spring";
+
+        System.out.println(s1 == s2);
+        System.out.println(s1 == s3);
+    }
+}
+```
+
+Output:
+
+```text
+true
+false
+```
+
+## String Pool With new Keyword
+
+```java
+String s1 = "Java";
+
+String s2 = new String("Java");
+
+System.out.println(s1 == s2);
+
+System.out.println(s1.equals(s2));
+```
+
+Output:
+
+```text
+false
+true
+```
+
+## How Many Objects Are Created?
+
+```java
+String s = new String("Java");
+```
+
+The new expression creates one distinct String object.
+
+If the literal "Java" has not already been resolved and interned, a canonical String may also need to be established.
+
+Therefore, the exact number of newly allocated objects depends on the existing runtime state and implementation.
+
+## intern() Method
+
+### Definition
+
+The intern() method returns the canonical interned representation of a String.
+
+If an equal String is already interned, its reference is returned.
+
+Otherwise, the String is added to the intern pool according to the intern() contract.
+
+## Syntax
+
+```java
+String canonical = text.intern();
+```
+
+## Example
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        String s1 = new String("Java");
+
+        String s2 = s1.intern();
+
+        String s3 = "Java";
+
+        System.out.println(s1 == s2);
+        System.out.println(s2 == s3);
+    }
+}
+```
+
+Output:
+
+```text
+false
+true
+```
+
+## Compile-Time String Concatenation
+
+```java
+String s1 = "Java";
+
+String s2 = "Ja" + "va";
+
+System.out.println(s1 == s2);
+```
+
+Output:
+
+```text
+true
+```
+
+The compiler evaluates the constant expression "Ja" + "va" at compile time.
+
+## Runtime String Concatenation
+
+```java
+String first = "Ja";
+
+String second = "va";
+
+String s1 = "Java";
+
+String s2 = first + second;
+
+System.out.println(s1 == s2);
+
+System.out.println(s1.equals(s2));
+```
+
+Output:
+
+```text
+false
+true
+```
+
+## Concatenation With final Constants
+
+```java
+final String first = "Ja";
+
+final String second = "va";
+
+String s1 = "Java";
+
+String s2 = first + second;
+
+System.out.println(s1 == s2);
+```
+
+Output:
+
+```text
+true
+```
+
+The final variables are compile-time constants in this example.
+
+Not every final variable is a compile-time constant.
+
+## Advantages of String Pool
+
+- Reduces duplication of interned Strings.
+- Supports canonical references.
+- Improves memory efficiency for repeated literals.
+- Allows safe sharing because Strings are immutable.
+
+## Important Interview Point
+
+Never use == for normal String content comparison.
+
+Always use equals() or another appropriate content comparison method.
+
+---
+
+# 5. String Immutability
+
+## Definition
+
+Immutability means that the observable state of an object cannot change after its construction.
+
+String is immutable because its character sequence cannot be modified after the String object has been created.
+
+## Example
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        String text = "Java";
+
+        text.concat(" Developer");
+
+        System.out.println(text);
+    }
+}
+```
+
+Output:
+
+```text
+Java
+```
+
+The concat() method returns a String representing the concatenated content.
+
+It does not modify the original String.
+
+## Correct Approach
+
+```java
+String text = "Java";
+
+text = text.concat(" Developer");
+
+System.out.println(text);
+```
+
+Output:
+
+```text
+Java Developer
+```
+
+## Internal Representation
+
+Before concatenation:
+
+```text
+text ------> "Java"
+```
+
+After reassignment:
+
+```text
+              "Java"
+
+text ------> "Java Developer"
+```
+
+The original String remains unchanged.
+
+## Why Is String Immutable?
+
+### 1. Security
+
+Strings are commonly used for:
+
+- Database connection URLs
+- File paths
+- Class names
+- Network addresses
+- Authentication-related values
+
+Immutable content prevents accidental or unauthorized modification of a shared String object.
+
+However, immutability does not encrypt or hide sensitive information.
+
+### 2. String Constant Pool
+
+Multiple references can safely share the same String object.
+
+If String objects were mutable, changing one reference's object could affect unrelated code.
+
+### 3. Thread Safety
+
+Immutable String contents can be safely shared across multiple threads.
+
+No synchronization is required to protect the character sequence from modification.
+
+### 4. Hashing
+
+String is commonly used as a key in HashMap.
+
+Its stable content ensures that its hash code remains consistent.
+
+### 5. Predictability
+
+Methods cannot unexpectedly modify the original String's contents.
+
+## How Java Maintains String Immutability
+
+- String is declared final.
+- Internal character storage is private.
+- Public methods do not expose mutable internal storage.
+- String operations return results without modifying the original content.
+- Mutable constructor inputs are copied when necessary.
+
+## final Reference vs Immutable Object
+
+```java
+final StringBuilder builder =
+        new StringBuilder("Java");
+
+builder.append(" Developer");
+```
+
+This is valid because final prevents reassignment of the reference, not mutation of the referenced object.
+
+## Comparison
+
+| final Reference | Immutable Object |
+|---|---|
+| Reference cannot be reassigned | Object state cannot change |
+| Object may still be mutable | Observable content is fixed |
+| final StringBuilder | String |
+| Variable-level restriction | Object-level property |
+
+---
+
+# 6. Internal Working of String
+
+## Java 8 Internal Representation
+
+Java 8 commonly used a char array internally.
+
+Simplified representation:
+
+```java
+private final char[] value;
+```
+
+A Java char represents a UTF-16 code unit.
+
+## Java 9+ Compact Strings
+
+Java 9 introduced Compact Strings in OpenJDK.
+
+Modern implementations commonly use:
+
+```java
+private final byte[] value;
+
+private final byte coder;
+```
+
+This is an implementation detail, not a required public API representation.
+
+## Coder
+
+The coder indicates the internal representation.
+
+Common representations:
+
+- LATIN1
+- UTF16
+
+## LATIN1
+
+Characters representable using ISO-8859-1 can generally be stored using one byte per UTF-16 code unit.
+
+Example:
+
+```java
+String text = "Java";
+```
+
+## UTF16
+
+Text containing characters outside the Latin-1 range generally requires UTF-16 storage.
+
+Example:
+
+```java
+String text = "नमस्कार";
+```
+
+## Compact String Benefits
+
+- Reduced memory consumption for Latin-1 text.
+- Better memory efficiency.
+- Potentially improved cache utilization.
+
+## Java 8 vs Modern Java
+
+| Feature | Java 8 | Java 9+ OpenJDK |
+|---|---|---|
+| Common internal storage | char[] | byte[] |
+| Latin-1 storage | Two bytes per code unit | One byte per code unit |
+| Other UTF-16 storage | Two bytes per code unit | Two bytes per code unit |
+| Compact Strings | No | Yes |
+
+Actual object size also includes object headers, array headers, alignment and implementation-specific fields.
+
+## Unicode and UTF-16
+
+Java String methods such as length() and charAt() operate on UTF-16 code units.
+
+A Unicode code point may require one or two UTF-16 code units.
+
+```java
+String text = "😀";
+
+System.out.println(text.length());
+
+System.out.println(
+        text.codePointCount(0, text.length())
+);
+```
+
+Output:
+
+```text
+2
+1
+```
+
+## Important Unicode Methods
+
+| Method | Purpose |
+|---|---|
+| length() | Number of UTF-16 code units |
+| charAt() | UTF-16 code unit at index |
+| codePointAt() | Unicode code point at index |
+| codePointBefore() | Code point before index |
+| codePointCount() | Number of code points in range |
+| codePoints() | Stream of Unicode code points |
+| chars() | Stream of UTF-16 code units |
+
+A user-perceived character can contain multiple Unicode code points.
+
+---
+
+# 7. String Comparison
+
+Java provides multiple ways to compare Strings.
+
+## 7.1 == Operator
+
+Compares reference identity.
+
+```java
+String s1 = new String("Java");
+
+String s2 = new String("Java");
+
+System.out.println(s1 == s2);
+```
+
+Output:
+
+```text
+false
+```
+
+## 7.2 equals()
+
+Compares String content.
+
+```java
+String s1 = new String("Java");
+
+String s2 = new String("Java");
+
+System.out.println(s1.equals(s2));
+```
+
+Output:
+
+```text
+true
+```
+
+## 7.3 equalsIgnoreCase()
+
+Compares String content without case distinctions according to Java's case-insensitive comparison rules.
+
+```java
+System.out.println(
+        "JAVA".equalsIgnoreCase("java")
+);
+```
+
+Output:
+
+```text
+true
+```
+
+It is not a complete locale-sensitive text comparison mechanism.
+
+## 7.4 compareTo()
+
+Compares Strings lexicographically using UTF-16 code unit values.
+
+```java
+System.out.println("Apple".compareTo("Banana"));
+
+System.out.println("Java".compareTo("Java"));
+
+System.out.println("Zebra".compareTo("Apple"));
+```
+
+Output:
+
+```text
+-1
+0
+25
+```
+
+## Return Values
+
+- Negative: First String precedes the second.
+- Zero: Strings are equal.
+- Positive: First String follows the second.
+
+Do not assume compareTo() returns only -1, 0 or 1.
+
+## 7.5 compareToIgnoreCase()
+
+Performs lexicographic comparison while ignoring case according to Java's rules.
+
+```java
+System.out.println(
+        "JAVA".compareToIgnoreCase("java")
+);
+```
+
+Output:
+
+```text
+0
+```
+
+## 7.6 contentEquals()
+
+Compares String content with a CharSequence or StringBuffer.
+
+```java
+String text = "Java";
+
+StringBuilder builder = new StringBuilder("Java");
+
+System.out.println(text.contentEquals(builder));
+```
+
+Output:
+
+```text
+true
+```
+
+## 7.7 Objects.equals()
+
+Provides null-safe equality comparison.
+
+```java
+import java.util.Objects;
+
+String s1 = null;
+
+String s2 = "Java";
+
+System.out.println(Objects.equals(s1, s2));
+```
+
+Output:
+
+```text
+false
+```
+
+## Comparison Table
+
+| Method | Purpose | Case Sensitive |
+|---|---|---|
+| == | Reference identity | Not applicable |
+| equals() | Content equality | Yes |
+| equalsIgnoreCase() | Content equality | No |
+| compareTo() | Lexicographic ordering | Yes |
+| compareToIgnoreCase() | Lexicographic ordering | No |
+| contentEquals() | CharSequence content comparison | Yes |
+| Objects.equals() | Null-safe equality | Depends on equals() |
+
+---
+
+# 8. Important String Class Methods
+
+## 8.1 length()
+
+Returns the number of UTF-16 code units.
+
+```java
+String text = "Java";
+
+System.out.println(text.length());
+```
+
+Output:
+
+```text
+4
+```
+
+## 8.2 charAt()
+
+Returns the UTF-16 code unit at a specified index.
+
+```java
+System.out.println("Java".charAt(2));
+```
+
+Output:
+
+```text
+v
+```
+
+Invalid indexes cause IndexOutOfBoundsException.
+
+## 8.3 substring(int beginIndex)
+
+Returns a String containing the portion from the specified index to the end.
+
+```java
+System.out.println("Java Developer".substring(5));
+```
+
+Output:
+
+```text
+Developer
+```
+
+## 8.4 substring(int beginIndex, int endIndex)
+
+Returns a portion of the String.
+
+The beginning index is inclusive.
+
+The ending index is exclusive.
+
+```java
+System.out.println("Java Developer".substring(0, 4));
+```
+
+Output:
+
+```text
+Java
+```
+
+## 8.5 subSequence()
+
+Returns a CharSequence representing the specified range.
+
+```java
+CharSequence result = "Java Developer".subSequence(0, 4);
+
+System.out.println(result);
+```
+
+Output:
+
+```text
+Java
+```
+
+## 8.6 concat()
+
+Concatenates two Strings.
+
+```java
+System.out.println("Java".concat(" Developer"));
+```
+
+Output:
+
+```text
+Java Developer
+```
+
+## 8.7 contains()
+
+Checks whether the specified character sequence exists.
+
+```java
+System.out.println(
+        "Java Developer".contains("Java")
+);
+```
+
+Output:
+
+```text
+true
+```
+
+## 8.8 startsWith()
+
+Checks whether a String starts with a specified prefix.
+
+```java
+System.out.println(
+        "Spring Boot".startsWith("Spring")
+);
+```
+
+Output:
+
+```text
+true
+```
+
+An overload also accepts a starting offset.
+
+## 8.9 endsWith()
+
+Checks whether a String ends with a specified suffix.
+
+```java
+System.out.println(
+        "Resume.pdf".endsWith(".pdf")
+);
+```
+
+Output:
+
+```text
+true
+```
+
+## 8.10 indexOf()
+
+Returns the first matching index.
+
+Returns -1 when no match exists.
+
+```java
+System.out.println("Java".indexOf('a'));
+```
+
+Output:
+
+```text
+1
+```
+
+## 8.11 lastIndexOf()
+
+Returns the last matching index.
+
+```java
+System.out.println("Java".lastIndexOf('a'));
+```
+
+Output:
+
+```text
+3
+```
+
+## 8.12 toUpperCase()
+
+Converts text to uppercase.
+
+```java
+import java.util.Locale;
+
+String text = "java";
+
+System.out.println(
+        text.toUpperCase(Locale.ROOT)
+);
+```
+
+Output:
+
+```text
+JAVA
+```
+
+## 8.13 toLowerCase()
+
+Converts text to lowercase.
+
+```java
+System.out.println(
+        "JAVA".toLowerCase(java.util.Locale.ROOT)
+);
+```
+
+Output:
+
+```text
+java
+```
+
+Locale.ROOT is useful for locale-independent identifiers and technical text.
+
+## 8.14 trim()
+
+Removes leading and trailing characters whose values are at most U+0020.
+
+```java
+System.out.println("   Java   ".trim());
+```
+
+Output:
+
+```text
+Java
+```
+
+## 8.15 strip()
+
+Introduced in Java 11.
+
+Removes leading and trailing whitespace according to Character.isWhitespace().
+
+```java
+System.out.println("   Java   ".strip());
+```
+
+Output:
+
+```text
+Java
+```
+
+## 8.16 stripLeading()
+
+Removes leading whitespace.
+
+```java
+String result = "   Java   ".stripLeading();
+```
+
+## 8.17 stripTrailing()
+
+Removes trailing whitespace.
+
+```java
+String result = "   Java   ".stripTrailing();
+```
+
+## 8.18 isEmpty()
+
+Returns true when the String length is zero.
+
+```java
+System.out.println("".isEmpty());
+
+System.out.println(" ".isEmpty());
+```
+
+Output:
+
+```text
+true
+false
+```
+
+## 8.19 isBlank()
+
+Introduced in Java 11.
+
+Returns true when a String is empty or contains only whitespace as defined by Character.isWhitespace().
+
+```java
+System.out.println("".isBlank());
+
+System.out.println("   ".isBlank());
+
+System.out.println("Java".isBlank());
+```
+
+Output:
+
+```text
+true
+true
+false
+```
+
+## 8.20 replace()
+
+Replaces matching characters or literal character sequences.
+
+```java
+String text = "Java Java";
+
+System.out.println(
+        text.replace("Java", "Python")
+);
+```
+
+Output:
+
+```text
+Python Python
+```
+
+## 8.21 replaceAll()
+
+Replaces every substring matching a regular expression.
+
+```java
+String text = "Java123Spring456";
+
+System.out.println(
+        text.replaceAll("\\d", "")
+);
+```
+
+Output:
+
+```text
+JavaSpring
+```
+
+## 8.22 replaceFirst()
+
+Replaces the first substring matching a regular expression.
+
+```java
+System.out.println(
+        "Java Java".replaceFirst("Java", "Python")
+);
+```
+
+Output:
+
+```text
+Python Java
+```
+
+## 8.23 split()
+
+Splits a String using a regular expression.
+
+```java
+String text = "Java,Spring,React";
+
+String[] skills = text.split(",");
+
+for (String skill : skills) {
+
+    System.out.println(skill);
+}
+```
+
+Output:
+
+```text
+Java
+Spring
+React
+```
+
+## split() With Limit
+
+```java
+String text = "A,B,C";
+
+String[] result = text.split(",", 2);
+```
+
+Result:
+
+```text
+[A, B,C]
+```
+
+A negative limit preserves trailing empty elements.
+
+```java
+String[] result = "A,B,".split(",", -1);
+```
+
+Result:
+
+```text
+[A, B, ]
+```
+
+## 8.24 matches()
+
+Checks whether the entire String matches a regular expression.
+
+```java
+System.out.println(
+        "12345".matches("\\d+")
+);
+```
+
+Output:
+
+```text
+true
+```
+
+## 8.25 toCharArray()
+
+Returns a new character array containing the String's UTF-16 code units.
+
+```java
+char[] characters = "Java".toCharArray();
+
+for (char character : characters) {
+
+    System.out.println(character);
+}
+```
+
+## 8.26 getBytes()
+
+Encodes the String into a byte array.
+
+```java
+import java.nio.charset.StandardCharsets;
+
+byte[] bytes =
+        "Java".getBytes(StandardCharsets.UTF_8);
+```
+
+## 8.27 getChars()
+
+Copies a range of String characters into an existing character array.
+
+```java
+String text = "Java";
+
+char[] destination = new char[4];
+
+text.getChars(0, 4, destination, 0);
+```
+
+## 8.28 valueOf()
+
+Converts supported values into Strings.
+
+```java
+String a = String.valueOf(100);
+
+String b = String.valueOf(10.5);
+
+String c = String.valueOf(true);
+```
+
+## 8.29 copyValueOf()
+
+Creates a String from a character array.
+
+```java
+char[] data = {'J', 'a', 'v', 'a'};
+
+String text = String.copyValueOf(data);
+```
+
+## 8.30 join()
+
+Joins character sequences using a delimiter.
+
+```java
+String text = String.join(
+        "-",
+        "Java",
+        "Spring",
+        "React"
+);
+
+System.out.println(text);
+```
+
+Output:
+
+```text
+Java-Spring-React
+```
+
+## 8.31 repeat()
+
+Introduced in Java 11.
+
+Repeats a String a specified number of times.
+
+```java
+System.out.println("Java ".repeat(3));
+```
+
+Output:
+
+```text
+Java Java Java
+```
+
+## 8.32 lines()
+
+Introduced in Java 11.
+
+Returns a Stream of lines separated by supported line terminators.
+
+```java
+String text = "Java\nSpring\nReact";
+
+text.lines().forEach(System.out::println);
+```
+
+## 8.33 chars()
+
+Returns an IntStream of UTF-16 code units.
+
+```java
+"Java".chars().forEach(System.out::println);
+```
+
+Output:
+
+```text
+74
+97
+118
+97
+```
+
+## 8.34 codePoints()
+
+Returns an IntStream of Unicode code points.
+
+```java
+"Java".codePoints().forEach(System.out::println);
+```
+
+## 8.35 hashCode()
+
+Returns the String hash code.
+
+The hash code is defined using the following formula:
+
+```text
+s[0] * 31^(n-1)
++ s[1] * 31^(n-2)
++ ...
++ s[n-1]
+```
+
+Calculations use Java int arithmetic.
+
+Equivalent implementation:
+
+```java
+int hash = 0;
+
+for (int i = 0; i < text.length(); i++) {
+
+    hash = 31 * hash + text.charAt(i);
+}
+```
+
+## 8.36 intern()
+
+Returns the canonical interned String.
+
+```java
+String text = new String("Java");
+
+String canonical = text.intern();
+```
+
+## 8.37 format()
+
+Creates a formatted String.
+
+```java
+String result = String.format(
+        java.util.Locale.ROOT,
+        "Name: %s, Salary: %.2f",
+        "Nilesh",
+        25000.0
+);
+```
+
+## 8.38 formatted()
+
+Introduced in Java 15.
+
+```java
+String result =
+        "Name: %s, Age: %d".formatted("Nilesh", 23);
+```
+
+## 8.39 regionMatches()
+
+Compares specified regions of two Strings.
+
+```java
+boolean result = "Java Developer".regionMatches(
+        0,
+        "Java Backend",
+        0,
+        4
+);
+
+System.out.println(result);
+```
+
+Output:
+
+```text
+true
+```
+
+## 8.40 transform()
+
+Introduced in Java 12.
+
+Applies a function to a String and returns its result.
+
+```java
+int length = "Java".transform(String::length);
+```
+
+## 8.41 indent()
+
+Introduced in Java 12.
+
+Adjusts the indentation of lines and normalizes line terminators.
+
+```java
+String text = "Java\nSpring";
+
+System.out.print(text.indent(4));
+```
+
+## 8.42 stripIndent()
+
+Introduced in Java 15.
+
+Removes incidental indentation from multiline text.
+
+```java
+String text = "    Java\n    Spring";
+
+System.out.println(text.stripIndent());
+```
+
+## 8.43 translateEscapes()
+
+Introduced in Java 15.
+
+Translates supported Java escape sequences in String content.
+
+```java
+String text = "Java\\nSpring";
+
+System.out.println(text.translateEscapes());
+```
+
+Output:
+
+```text
+Java
+Spring
+```
+
+## 8.44 isEmpty() vs isBlank() vs null
+
+| Value | isEmpty() | isBlank() |
+|---|---|---|
+| "" | true | true |
+| " " | false | true |
+| "Java" | false | false |
+| null | Exception | Exception |
+
+## Null-Safe Validation
+
+```java
+if (text == null || text.isBlank()) {
+
+    throw new IllegalArgumentException(
+            "Text is required"
+    );
+}
+```
+
+---
+
+# 9. Complete String Methods Program
+
+```java
+import java.util.Arrays;
+import java.util.Locale;
+import java.nio.charset.StandardCharsets;
+
+public class String_Method {
+
+    public static void main(String[] args) {
+
+        String text = "Java Developer";
+
+        String another = "java developer";
+
+        System.out.println("Original: " + text);
+
+        System.out.println("Length: " + text.length());
+
+        System.out.println("Character: " + text.charAt(2));
+
+        System.out.println("Substring: " + text.substring(5));
+
+        System.out.println("Range: " + text.substring(0, 4));
+
+        System.out.println("Subsequence: " + text.subSequence(0, 4));
+
+        System.out.println("Concat: " + text.concat(" Fresher"));
+
+        System.out.println("Equals: " + text.equals(another));
+
+        System.out.println("Ignore case: "
+                + text.equalsIgnoreCase(another));
+
+        System.out.println("Compare: "
+                + text.compareTo(another));
+
+        System.out.println("Compare ignore case: "
+                + text.compareToIgnoreCase(another));
+
+        System.out.println("Contains: "
+                + text.contains("Java"));
+
+        System.out.println("Starts with: "
+                + text.startsWith("Java"));
+
+        System.out.println("Ends with: "
+                + text.endsWith("Developer"));
+
+        System.out.println("Index: "
+                + text.indexOf('a'));
+
+        System.out.println("Last index: "
+                + text.lastIndexOf('a'));
+
+        System.out.println("Uppercase: "
+                + text.toUpperCase(Locale.ROOT));
+
+        System.out.println("Lowercase: "
+                + text.toLowerCase(Locale.ROOT));
+
+        System.out.println("Trim: "
+                + " Java ".trim());
+
+        System.out.println("Strip: "
+                + " Java ".strip());
+
+        System.out.println("Strip leading: "
+                + " Java ".stripLeading());
+
+        System.out.println("Strip trailing: "
+                + " Java ".stripTrailing());
+
+        System.out.println("Empty: "
+                + "".isEmpty());
+
+        System.out.println("Blank: "
+                + " ".isBlank());
+
+        System.out.println("Replace: "
+                + text.replace("Java", "Python"));
+
+        System.out.println("Replace all: "
+                + "Java123".replaceAll("\\d", ""));
+
+        System.out.println("Replace first: "
+                + "Java Java".replaceFirst("Java", "Python"));
+
+        System.out.println("Split: "
+                + Arrays.toString(text.split(" ")));
+
+        System.out.println("Matches: "
+                + "12345".matches("\\d+"));
+
+        System.out.println("Character array: "
+                + Arrays.toString(text.toCharArray()));
+
+        System.out.println("Bytes: "
+                + Arrays.toString(
+                        text.getBytes(StandardCharsets.UTF_8)
+                ));
+
+        System.out.println("Value of: "
+                + String.valueOf(100));
+
+        System.out.println("Join: "
+                + String.join(", ", "Java", "SQL", "React"));
+
+        System.out.println("Repeat: "
+                + "Java ".repeat(3));
+
+        System.out.println("Hash code: "
+                + text.hashCode());
+
+        System.out.println("Intern: "
+                + text.intern());
+
+        System.out.println("Formatted: "
+                + "Name: %s".formatted("Nilesh"));
+
+        System.out.println("Transform: "
+                + text.transform(String::length));
+
+        System.out.println("Content equals: "
+                + text.contentEquals(
+                        new StringBuilder(text)
+                ));
+
+        System.out.println("Lines:");
+
+        "Java\nSpring\nReact"
+                .lines()
+                .forEach(System.out::println);
+    }
+}
+```
+
+---
+
+# 10. StringBuilder
+
+## Definition
+
+StringBuilder is a mutable sequence of characters used to construct and modify text efficiently.
+
+It belongs to the java.lang package.
+
+Unlike String, StringBuilder allows modifications to its existing character sequence.
+
+StringBuilder does not provide synchronization for concurrent modification.
+
+## Syntax
+
+```java
+StringBuilder builder = new StringBuilder();
+```
+
+## Constructors
+
+```java
+StringBuilder b1 = new StringBuilder();
+
+StringBuilder b2 = new StringBuilder(50);
+
+StringBuilder b3 = new StringBuilder("Java");
+
+StringBuilder b4 =
+        new StringBuilder((CharSequence) "Spring");
+```
+
+## Default Capacity
+
+The default initial capacity is 16 characters.
+
+```java
+StringBuilder builder = new StringBuilder();
+
+System.out.println(builder.capacity());
+```
+
+Output:
+
+```text
+16
+```
+
+## Capacity With String Constructor
+
+```java
+StringBuilder builder = new StringBuilder("Java");
+
+System.out.println(builder.capacity());
+```
+
+Output:
+
+```text
+20
+```
+
+The initial capacity is the String length plus 16.
+
+## Internal Working
+
+StringBuilder uses expandable internal storage.
+
+Conceptually:
+
+```text
+StringBuilder
+     |
+     +-- Internal storage
+     +-- Current length
+     +-- Capacity
+```
+
+When additional space is required, a larger internal storage area may be allocated and existing contents copied.
+
+## Capacity Growth
+
+A commonly used growth rule is:
+
+```text
+New capacity = Old capacity * 2 + 2
+```
+
+The implementation also considers the required minimum capacity and maximum supported size.
+
+## length() vs capacity()
+
+| length() | capacity() |
+|---|---|
+| Current character count | Available character capacity |
+| Changes with content | Changes when storage expands |
+| Actual logical size | Storage allocation limit before growth |
+
+## Important StringBuilder Methods
+
+| Method | Definition |
+|---|---|
+| append() | Adds content at the end |
+| insert() | Inserts content at a specified position |
+| replace() | Replaces a range of characters |
+| delete() | Removes a range |
+| deleteCharAt() | Removes a character |
+| reverse() | Reverses the sequence |
+| length() | Returns current length |
+| capacity() | Returns current capacity |
+| ensureCapacity() | Ensures minimum capacity |
+| trimToSize() | Attempts to reduce unused capacity |
+| charAt() | Retrieves a character |
+| setCharAt() | Updates a character |
+| setLength() | Changes logical length |
+| substring() | Returns a String from a range |
+| subSequence() | Returns a CharSequence from a range |
+| indexOf() | Returns first matching index |
+| lastIndexOf() | Returns last matching index |
+| getChars() | Copies characters into an array |
+| codePointAt() | Returns Unicode code point |
+| appendCodePoint() | Appends a Unicode code point |
+| compareTo() | Compares builders lexicographically |
+| toString() | Returns a String representation |
+| repeat() | Appends repeated content, Java 21+ |
+
+## append()
+
+```java
+StringBuilder builder = new StringBuilder("Java");
+
+builder.append(" Developer");
+
+System.out.println(builder);
+```
+
+Output:
+
+```text
+Java Developer
+```
+
+## insert()
+
+```java
+StringBuilder builder = new StringBuilder("Java");
+
+builder.insert(0, "Core ");
+
+System.out.println(builder);
+```
+
+Output:
+
+```text
+Core Java
+```
+
+## replace()
+
+```java
+StringBuilder builder = new StringBuilder("Java");
+
+builder.replace(0, 4, "Python");
+
+System.out.println(builder);
+```
+
+Output:
+
+```text
+Python
+```
+
+## delete()
+
+```java
+StringBuilder builder =
+        new StringBuilder("Java Developer");
+
+builder.delete(4, builder.length());
+
+System.out.println(builder);
+```
+
+Output:
+
+```text
+Java
+```
+
+## deleteCharAt()
+
+```java
+StringBuilder builder = new StringBuilder("Java");
+
+builder.deleteCharAt(0);
+
+System.out.println(builder);
+```
+
+Output:
+
+```text
+ava
+```
+
+## reverse()
+
+```java
+StringBuilder builder = new StringBuilder("Java");
+
+builder.reverse();
+
+System.out.println(builder);
+```
+
+Output:
+
+```text
+avaJ
+```
+
+## setCharAt()
+
+```java
+StringBuilder builder = new StringBuilder("Java");
+
+builder.setCharAt(0, 'L');
+
+System.out.println(builder);
+```
+
+Output:
+
+```text
+Lava
+```
+
+## setLength()
+
+```java
+StringBuilder builder =
+        new StringBuilder("Java Developer");
+
+builder.setLength(4);
+
+System.out.println(builder);
+```
+
+Output:
+
+```text
+Java
+```
+
+Increasing the length adds null characters, U+0000.
+
+## ensureCapacity()
+
+```java
+StringBuilder builder = new StringBuilder();
+
+builder.ensureCapacity(100);
+```
+
+Ensures the capacity is at least the specified minimum when possible.
+
+## trimToSize()
+
+```java
+builder.trimToSize();
+```
+
+Attempts to reduce storage used for the character sequence.
+
+## Java 21 repeat()
+
+```java
+StringBuilder builder = new StringBuilder();
+
+builder.repeat("Java ", 3);
+
+System.out.println(builder);
+```
+
+Output:
+
+```text
+Java Java Java
+```
+
+## Method Chaining
+
+```java
+String result = new StringBuilder()
+        .append("Java")
+        .append(" ")
+        .append("Developer")
+        .toString();
+```
+
+## StringBuilder Complete Program
+
+```java
+public class StringBuilder_Method {
+
+    public static void main(String[] args) {
+
+        StringBuilder builder =
+                new StringBuilder("Java");
+
+        System.out.println("Original: " + builder);
+
+        builder.append(" Developer");
+
+        System.out.println("Append: " + builder);
+
+        builder.insert(0, "Core ");
+
+        System.out.println("Insert: " + builder);
+
+        builder.replace(0, 4, "Advanced");
+
+        System.out.println("Replace: " + builder);
+
+        builder.delete(0, 9);
+
+        System.out.println("Delete: " + builder);
+
+        builder.deleteCharAt(0);
+
+        System.out.println("Delete character: " + builder);
+
+        builder.reverse();
+
+        System.out.println("Reverse: " + builder);
+
+        builder.reverse();
+
+        builder.setCharAt(0, 'J');
+
+        System.out.println("Set character: " + builder);
+
+        System.out.println("Character: "
+                + builder.charAt(0));
+
+        System.out.println("Length: "
+                + builder.length());
+
+        System.out.println("Capacity: "
+                + builder.capacity());
+
+        builder.ensureCapacity(100);
+
+        System.out.println("New capacity: "
+                + builder.capacity());
+
+        builder.trimToSize();
+
+        System.out.println("Trimmed capacity: "
+                + builder.capacity());
+
+        System.out.println("Substring: "
+                + builder.substring(0, 4));
+
+        System.out.println("Subsequence: "
+                + builder.subSequence(0, 4));
+
+        System.out.println("Index: "
+                + builder.indexOf("Java"));
+
+        System.out.println("Last index: "
+                + builder.lastIndexOf("a"));
+
+        builder.setLength(4);
+
+        System.out.println("Set length: " + builder);
+
+        builder.appendCodePoint(33);
+
+        System.out.println("Append code point: " + builder);
+
+        builder.repeat("!", 3);
+
+        System.out.println("Repeat: " + builder);
+
+        String result = builder.toString();
+
+        System.out.println("Final String: " + result);
+    }
+}
+```
+
+---
+
+# 11. StringBuffer
+
+## Definition
+
+StringBuffer is a mutable sequence of characters that provides synchronization for its operations.
+
+It is useful when a mutable text buffer must be shared across multiple threads.
+
+## Syntax
+
+```java
+StringBuffer buffer = new StringBuffer();
+```
+
+## Constructors
+
+```java
+StringBuffer b1 = new StringBuffer();
+
+StringBuffer b2 = new StringBuffer(50);
+
+StringBuffer b3 = new StringBuffer("Java");
+```
+
+## Default Capacity
+
+16 characters.
+
+## Internal Working
+
+StringBuffer maintains expandable internal storage similar to StringBuilder.
+
+Its operations provide synchronization as specified by the API.
+
+Synchronization helps prevent simultaneous operations from corrupting the buffer.
+
+However, multiple separate operations do not automatically become one atomic transaction.
+
+## Example
+
+```java
+StringBuffer buffer = new StringBuffer("Java");
+
+buffer.append(" Developer");
+
+buffer.reverse();
+
+System.out.println(buffer);
+```
+
+## Important Methods
+
+| Method | Purpose |
+|---|---|
+| append() | Adds content |
+| insert() | Inserts content |
+| delete() | Removes a range |
+| deleteCharAt() | Removes a character |
+| replace() | Replaces a range |
+| reverse() | Reverses content |
+| length() | Returns current length |
+| capacity() | Returns capacity |
+| ensureCapacity() | Ensures minimum capacity |
+| trimToSize() | Attempts to reduce unused capacity |
+| setCharAt() | Changes character |
+| charAt() | Retrieves character |
+| setLength() | Changes length |
+| substring() | Extracts a String |
+| subSequence() | Extracts a character sequence |
+| indexOf() | Searches first occurrence |
+| lastIndexOf() | Searches last occurrence |
+| appendCodePoint() | Appends Unicode code point |
+| repeat() | Appends repeated content, Java 21+ |
+| toString() | Converts to String |
+
+## Complete StringBuffer Program
+
+```java
+public class StringBuffer_Method {
+
+    public static void main(String[] args) {
+
+        StringBuffer buffer =
+                new StringBuffer("Java");
+
+        System.out.println("Original: " + buffer);
+
+        buffer.append(" Developer");
+
+        System.out.println("Append: " + buffer);
+
+        buffer.insert(0, "Core ");
+
+        System.out.println("Insert: " + buffer);
+
+        buffer.replace(0, 4, "Advanced");
+
+        System.out.println("Replace: " + buffer);
+
+        buffer.delete(0, 9);
+
+        System.out.println("Delete: " + buffer);
+
+        buffer.deleteCharAt(0);
+
+        System.out.println("Delete character: " + buffer);
+
+        buffer.reverse();
+
+        System.out.println("Reverse: " + buffer);
+
+        buffer.reverse();
+
+        buffer.setCharAt(0, 'J');
+
+        System.out.println("Set character: " + buffer);
+
+        System.out.println("Character: "
+                + buffer.charAt(0));
+
+        System.out.println("Length: "
+                + buffer.length());
+
+        System.out.println("Capacity: "
+                + buffer.capacity());
+
+        buffer.ensureCapacity(100);
+
+        System.out.println("New capacity: "
+                + buffer.capacity());
+
+        buffer.trimToSize();
+
+        System.out.println("Substring: "
+                + buffer.substring(0, 4));
+
+        System.out.println("Subsequence: "
+                + buffer.subSequence(0, 4));
+
+        System.out.println("Index: "
+                + buffer.indexOf("Java"));
+
+        System.out.println("Last index: "
+                + buffer.lastIndexOf("a"));
+
+        buffer.setLength(4);
+
+        buffer.repeat("!", 3);
+
+        System.out.println("Final: " + buffer.toString());
+    }
+}
+```
+
+## Multithreading Example
+
+```java
+public class Main {
+
+    public static void main(String[] args)
+            throws InterruptedException {
+
+        StringBuffer buffer = new StringBuffer();
+
+        Runnable task = () -> {
+
+            for (int i = 0; i < 1000; i++) {
+
+                buffer.append("A");
+            }
+        };
+
+        Thread t1 = new Thread(task);
+
+        Thread t2 = new Thread(task);
+
+        t1.start();
+
+        t2.start();
+
+        t1.join();
+
+        t2.join();
+
+        System.out.println(buffer.length());
+    }
+}
+```
+
+Output:
+
+```text
+2000
+```
+
+---
+
+# 12. String vs StringBuilder vs StringBuffer
+
+| Feature | String | StringBuilder | StringBuffer |
+|---|---|---|---|
+| Mutability | Immutable | Mutable | Mutable |
+| Synchronization | Not needed for content | No | Yes |
+| Repeated modification | Often inefficient | Usually efficient | Usually efficient |
+| Thread sharing | Safe immutable content | Requires coordination | Synchronized operations |
+| String pool | Supports interning | No | No |
+| equals() | Content equality | Identity equality | Identity equality |
+| Default capacity | Not applicable | 16 | 16 |
+| Introduced | Java 1.0 | Java 5 | Java 1.0 |
+| Package | java.lang | java.lang | java.lang |
+| Best use | Fixed text | Local text construction | Shared mutable buffer |
+
+## Performance Example
+
+```java
+String result = "";
+
+for (int i = 0; i < 10000; i++) {
+
+    result += i;
+}
+```
+
+Repeated concatenation may repeatedly copy growing text.
+
+Better approach:
+
+```java
+StringBuilder builder = new StringBuilder();
+
+for (int i = 0; i < 10000; i++) {
+
+    builder.append(i);
+}
+
+String result = builder.toString();
+```
+
+## String Concatenation Internal Working
+
+Before Java 9, javac commonly translated nonconstant concatenation into StringBuilder-based bytecode.
+
+Java 9 introduced invokedynamic-based String concatenation using StringConcatFactory.
+
+Therefore, modern Java does not necessarily translate every + operation into an explicit StringBuilder.
+
+For repeated concatenation inside loops, StringBuilder is generally the appropriate choice.
+
+---
+
+# 13. StringTokenizer
+
+## Definition
+
+StringTokenizer is a legacy utility class used to divide a String into tokens based on delimiter characters.
+
+Package:
+
+```java
+java.util.StringTokenizer
+```
+
+## Example
+
+```java
+import java.util.StringTokenizer;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        StringTokenizer tokenizer =
+                new StringTokenizer("Java Spring React");
+
+        while (tokenizer.hasMoreTokens()) {
+
+            System.out.println(tokenizer.nextToken());
+        }
+    }
+}
+```
+
+Output:
+
+```text
+Java
+Spring
+React
+```
+
+## Important Methods
+
+| Method | Purpose |
+|---|---|
+| hasMoreTokens() | Checks for remaining tokens |
+| nextToken() | Returns next token |
+| nextToken(String) | Changes delimiters and returns token |
+| countTokens() | Counts remaining tokens |
+| hasMoreElements() | Enumeration-compatible check |
+| nextElement() | Enumeration-compatible retrieval |
+
+## Custom Delimiter
+
+```java
+StringTokenizer tokenizer =
+        new StringTokenizer("Java,Spring,React", ",");
+```
+
+## StringTokenizer vs split()
+
+| StringTokenizer | split() |
+|---|---|
+| Legacy class | String method |
+| Delimiter characters | Regular expression |
+| Returns tokens incrementally | Returns String array |
+| Usually skips empty tokens | Can preserve empty tokens |
+| Limited pattern support | Supports regex |
+
+For new applications, split(), Pattern or other appropriate parsing APIs are generally preferred.
+
+---
+
+# 14. StringJoiner
+
+## Definition
+
+StringJoiner constructs a sequence of Strings separated by a delimiter and optionally surrounded by a prefix and suffix.
+
+Introduced in Java 8.
+
+## Example
+
+```java
+import java.util.StringJoiner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        StringJoiner joiner =
+                new StringJoiner(", ", "[", "]");
+
+        joiner.add("Java");
+
+        joiner.add("Spring Boot");
+
+        joiner.add("React");
+
+        System.out.println(joiner);
+    }
+}
+```
+
+Output:
+
+```text
+[Java, Spring Boot, React]
+```
+
+## Important Methods
+
+| Method | Purpose |
+|---|---|
+| add() | Adds an element |
+| merge() | Merges another joiner |
+| length() | Returns resulting String length |
+| setEmptyValue() | Sets representation for empty joiner |
+| toString() | Returns joined String |
+
+## Collectors.joining()
+
+```java
+import java.util.List;
+import java.util.stream.Collectors;
+
+String result = List.of("Java", "SQL", "React")
+        .stream()
+        .collect(Collectors.joining(", "));
+```
+
+---
+
+# 15. Regular Expressions
+
+## Definition
+
+A regular expression, commonly called regex, is a pattern used to search, validate, split or replace text.
+
+Java provides regex support through:
+
+```java
+java.util.regex.Pattern
+
+java.util.regex.Matcher
+```
+
+## Important Regex Symbols
+
+| Symbol | Meaning |
+|---|---|
+| . | Any character except line terminators by default |
+| \\d | Digit |
+| \\D | Non-digit |
+| \\w | Word character |
+| \\W | Non-word character |
+| \\s | Whitespace |
+| \\S | Non-whitespace |
+| * | Zero or more repetitions |
+| + | One or more repetitions |
+| ? | Zero or one repetition |
+| {n} | Exactly n repetitions |
+| {n,m} | Between n and m repetitions |
+| ^ | Beginning anchor |
+| $ | Ending anchor |
+| [abc] | One character from the set |
+| [^abc] | Character outside the set |
+| [a-z] | Lowercase ASCII range |
+| [A-Z] | Uppercase ASCII range |
+| [0-9] | ASCII digit range |
+| () | Capturing group |
+| (?:) | Noncapturing group |
+| \\b | Word boundary |
+
+Java String literals require escaping backslashes.
+
+Example:
+
+Regex pattern:
+
+```text
+\d+
+```
+
+Java String:
+
+```java
+"\\d+"
+```
+
+## Pattern Class
+
+Represents a compiled regular expression.
+
+```java
+Pattern pattern = Pattern.compile("\\d+");
+```
+
+## Matcher Class
+
+Performs matching operations against input text.
+
+```java
+Matcher matcher = pattern.matcher("Java123");
+```
+
+## Important Matcher Methods
+
+| Method | Purpose |
+|---|---|
+| matches() | Matches entire input |
+| find() | Finds next matching subsequence |
+| lookingAt() | Matches from beginning |
+| group() | Returns matched text |
+| group(int) | Returns specified capturing group |
+| start() | Returns match start index |
+| end() | Returns exclusive end index |
+| replaceAll() | Replaces all matches |
+| replaceFirst() | Replaces first match |
+| reset() | Resets matcher state |
+
+## Complete Regex Example
+
+```java
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Pattern pattern = Pattern.compile("\\d+");
+
+        Matcher matcher =
+                pattern.matcher("Java123Spring456");
+
+        while (matcher.find()) {
+
+            System.out.println(matcher.group());
+
+            System.out.println("Start: " + matcher.start());
+
+            System.out.println("End: " + matcher.end());
+        }
+    }
+}
+```
+
+## Mobile Number Validation
+
+Example for a basic 10-digit Indian mobile-number format:
+
+```java
+String mobile = "9876543210";
+
+boolean valid = mobile.matches("[6-9][0-9]{9}");
+```
+
+This checks format only, not whether the number exists.
+
+## Basic Email Validation
+
+```java
+String email = "user@example.com";
+
+boolean valid = email.matches(
+        "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+);
+```
+
+This is a simplified format check, not a complete email specification validator.
+
+## Password Format Validation
+
+```java
+String password = "Java@123";
+
+boolean valid = password.matches(
+        "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)"
+        + "(?=.*[^a-zA-Z0-9\\s])\\S{8,}$"
+);
+```
+
+Production password policies should also support sufficiently long passwords and reject compromised passwords where appropriate.
+
+Never store plaintext passwords.
+
+## Escaping Literal Regex Characters
+
+```java
+String[] parts = "Java.Spring.React".split("\\.");
+```
+
+Alternatively:
+
+```java
+String[] parts = "Java.Spring.React"
+        .split(Pattern.quote("."));
+```
+
+---
+
+# 16. String Formatting
+
+## Definition
+
+String formatting creates text by inserting values into a predefined format.
+
+## Common Format Specifiers
+
+| Specifier | Purpose |
+|---|---|
+| %s | String representation |
+| %d | Decimal integer |
+| %f | Floating-point number |
+| %.2f | Floating-point with two decimal places |
+| %c | Character |
+| %b | Boolean representation |
+| %x | Hexadecimal integer |
+| %n | Platform-specific line separator |
+| %% | Literal percent sign |
+
+## Example
+
+```java
+String result = String.format(
+        java.util.Locale.ROOT,
+        "Name: %s, Salary: %.2f",
+        "Nilesh",
+        25000.0
+);
+
+System.out.println(result);
+```
+
+Output:
+
+```text
+Name: Nilesh, Salary: 25000.00
+```
+
+## Padding
+
+```java
+System.out.printf("%05d%n", 25);
+```
+
+Output:
+
+```text
+00025
+```
+
+## Alignment
+
+```java
+System.out.printf("%-15s %10d%n", "Java", 100);
+```
+
+---
+
+# 17. Text Blocks
+
+## Definition
+
+Text blocks are multiline String literals that improve readability when representing multiline text.
+
+Text blocks became a standard Java feature in Java 15.
+
+## JSON Example
+
+```java
+String json = """
+        {
+            "name": "Nilesh",
+            "role": "Developer"
+        }
+        """;
+
+System.out.println(json);
+```
+
+## SQL Example
+
+```java
+String sql = """
+        SELECT id, name, salary
+        FROM employees
+        WHERE department_id = ?
+        ORDER BY salary DESC
+        """;
+```
+
+## Advantages
+
+- Easier multiline String creation.
+- Reduced escaping.
+- Improved JSON readability.
+- Improved SQL readability.
+- Useful for HTML and test data.
+
+Always use parameterized SQL queries for external input.
+
+---
+
+# PART 2: ARRAYS IN JAVA
+
+---
+
+# 18. Introduction to Arrays
+
+## Definition
+
+An array is a fixed-length object that stores multiple values of the same declared component type.
+
+Array elements are accessed using zero-based indexes.
+
+Arrays can store primitive values or object references.
+
+## Example
+
+```java
+int[] numbers = {10, 20, 30, 40, 50};
+```
+
+## Array Representation
+
+```text
+Index:     0    1    2    3    4
+
+Value:    10   20   30   40   50
+```
+
+## Characteristics
+
+- Fixed length after creation.
+- Zero-based indexing.
+- Stores elements of a declared component type.
+- Supports primitive and reference types.
+- Provides constant-time indexed access.
+- Arrays are objects.
+- Supports multidimensional structures.
+- Elements receive default values.
+- Array length is available through the length field.
+
+## Advantages
+
+- Fast indexed access.
+- Simple data representation.
+- Efficient primitive storage.
+- Useful for sorting and searching.
+- Useful for matrices and algorithms.
+
+## Disadvantages
+
+- Fixed length.
+- Insertion in the middle requires shifting.
+- Deletion usually requires shifting or a new array.
+- No built-in dynamic resizing.
+- Reference array covariance can cause runtime type errors.
+
+---
+
+# 19. Array Declaration and Initialization
+
+## Declaration
+
+```java
+int[] numbers;
+
+String[] names;
+
+double[] salaries;
+```
+
+Alternative syntax:
+
+```java
+int numbers[];
+```
+
+Preferred Java style:
+
+```java
+int[] numbers;
+```
+
+## Allocation
+
+```java
+numbers = new int[5];
+```
+
+## Declaration With Allocation
+
+```java
+int[] numbers = new int[5];
+```
+
+## Initialization
+
+```java
+numbers[0] = 10;
+
+numbers[1] = 20;
+
+numbers[2] = 30;
+```
+
+## Array Literal
+
+```java
+int[] numbers = {10, 20, 30, 40, 50};
+```
+
+## Anonymous Array
+
+```java
+int[] numbers = new int[]{10, 20, 30};
+```
+
+## Passing Anonymous Array
+
+```java
+display(new int[]{10, 20, 30});
+```
+
+## Array Length
+
+```java
+System.out.println(numbers.length);
+```
+
+Important:
+
+Array uses length, not length().
+
+String uses length().
+
+Collections generally use size().
+
+## Default Values
+
+| Component Type | Default Value |
+|---|---|
+| byte | 0 |
+| short | 0 |
+| int | 0 |
+| long | 0L |
+| float | 0.0f |
+| double | 0.0d |
+| char | U+0000 |
+| boolean | false |
+| Reference type | null |
+
+## Example
+
+```java
+import java.util.Arrays;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        int[] numbers = new int[5];
+
+        String[] names = new String[3];
+
+        System.out.println(Arrays.toString(numbers));
+
+        System.out.println(Arrays.toString(names));
+    }
+}
+```
+
+Output:
+
+```text
+[0, 0, 0, 0, 0]
+[null, null, null]
+```
+
+---
+
+# 20. Array Memory Management
+
+## Internal Working
+
+When an array is created:
+
+1. The array length is evaluated.
+2. Negative lengths cause NegativeArraySizeException.
+3. Memory is allocated for the array object.
+4. Array elements receive default values.
+5. The array reference is returned.
+6. Explicit initialization values are assigned when applicable.
+
+## Primitive Array
+
+```java
+int[] numbers = {10, 20, 30};
+```
+
+Conceptually:
+
+```text
+Method Frame              Heap
+
+numbers ----------------> int[] Object
+                           length = 3
+
+                           [10][20][30]
+```
+
+## Reference Array
+
+```java
+String[] names = {"Java", "Spring", "React"};
+```
+
+```text
+names --------> String[] Object
+                  |
+                  +-- [0] ---> "Java"
+                  |
+                  +-- [1] ---> "Spring"
+                  |
+                  +-- [2] ---> "React"
+```
+
+The array stores references, not the complete String objects inline.
+
+## Indexed Access
+
+Array access is O(1).
+
+Conceptually, an implementation can calculate an element location using:
+
+```text
+Base location + index * element storage size
+```
+
+The JVM specification does not require a particular physical object layout.
+
+## Array Bounds Checking
+
+```java
+int[] numbers = new int[3];
+
+System.out.println(numbers[3]);
+```
+
+Result:
+
+```text
+ArrayIndexOutOfBoundsException
+```
+
+Valid indexes:
+
+```text
+0 to length - 1
+```
+
+## Negative Array Size
+
+```java
+int[] numbers = new int[-5];
+```
+
+Result:
+
+```text
+NegativeArraySizeException
+```
+
+## Zero-Length Array
+
+```java
+int[] numbers = new int[0];
+```
+
+This is valid.
+
+## Array Reference Assignment
+
+```java
+int[] a = {10, 20, 30};
+
+int[] b = a;
+
+b[0] = 100;
+
+System.out.println(a[0]);
+```
+
+Output:
+
+```text
+100
+```
+
+Both references point to the same array.
+
+---
+
+# 21. Types of Arrays
+
+## 21.1 One-Dimensional Array
+
+Stores elements using a single index.
+
+```java
+int[] numbers = {10, 20, 30};
+```
+
+## 21.2 Two-Dimensional Array
+
+An array whose elements are references to arrays.
+
+```java
+int[][] matrix = {
+
+        {1, 2, 3},
+
+        {4, 5, 6}
+};
+```
+
+## 21.3 Multidimensional Array
+
+An array containing arrays across multiple dimensions.
+
+```java
+int[][][] data = new int[2][3][4];
+```
+
+## 21.4 Jagged Array
+
+An array of arrays in which rows may have different lengths.
+
+```java
+int[][] data = {
+
+        {1, 2},
+
+        {3, 4, 5},
+
+        {6}
+};
+```
+
+## 21.5 Object Array
+
+Stores references to objects.
+
+```java
+Employee[] employees = new Employee[5];
+```
+
+The array initially contains null references.
+
+It does not automatically create five Employee objects.
+
+---
+
+# 22. Array Traversal
+
+## Using for Loop
+
+```java
+int[] numbers = {10, 20, 30};
+
+for (int i = 0; i < numbers.length; i++) {
+
+    System.out.println(numbers[i]);
+}
+```
+
+## Using Enhanced for Loop
+
+```java
+for (int number : numbers) {
+
+    System.out.println(number);
+}
+```
+
+## Using while Loop
+
+```java
+int i = 0;
+
+while (i < numbers.length) {
+
+    System.out.println(numbers[i]);
+
+    i++;
+}
+```
+
+## Using Stream API
+
+```java
+java.util.Arrays.stream(numbers)
+        .forEach(System.out::println);
+```
+
+## Important Interview Point
+
+Changing an enhanced for-loop variable does not replace the corresponding array element.
+
+```java
+for (int number : numbers) {
+
+    number = number * 2;
+}
+```
+
+To update array elements:
+
+```java
+for (int i = 0; i < numbers.length; i++) {
+
+    numbers[i] *= 2;
+}
+```
+
+---
+
+# 23. Multidimensional Arrays
+
+## Definition
+
+A multidimensional array is an array whose component type is itself an array type.
+
+## Two-Dimensional Array
+
+```java
+int[][] matrix = new int[2][3];
+```
+
+Representation:
+
+```text
+       Column 0  Column 1  Column 2
+
+Row 0      0         0         0
+
+Row 1      0         0         0
+```
+
+## Initialization
+
+```java
+int[][] matrix = {
+
+        {10, 20, 30},
+
+        {40, 50, 60}
+};
+```
+
+## Traversal
+
+```java
+for (int i = 0; i < matrix.length; i++) {
+
+    for (int j = 0; j < matrix[i].length; j++) {
+
+        System.out.print(matrix[i][j] + " ");
+    }
+
+    System.out.println();
+}
+```
+
+## Enhanced for Loop
+
+```java
+for (int[] row : matrix) {
+
+    for (int value : row) {
+
+        System.out.print(value + " ");
+    }
+
+    System.out.println();
+}
+```
+
+## Internal Working
+
+```text
+matrix ---> Outer Array
+                |
+                +-- Row 0 ---> [10, 20, 30]
+                |
+                +-- Row 1 ---> [40, 50, 60]
+```
+
+Java multidimensional arrays are arrays of arrays.
+
+Rows are separate array objects and do not need to have equal lengths.
+
+---
+
+# 24. Jagged Arrays
+
+## Definition
+
+A jagged array is a multidimensional array whose inner arrays can have different lengths.
+
+## Example
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        int[][] data = new int[3][];
+
+        data[0] = new int[]{1, 2};
+
+        data[1] = new int[]{3, 4, 5};
+
+        data[2] = new int[]{6};
+
+        for (int[] row : data) {
+
+            for (int value : row) {
+
+                System.out.print(value + " ");
+            }
+
+            System.out.println();
+        }
+    }
+}
+```
+
+Output:
+
+```text
+1 2
+3 4 5
+6
+```
+
+## Applications
+
+- Variable-length student subject lists.
+- Different numbers of employees per department.
+- Graph adjacency representations.
+- Triangular matrices.
+- Irregular tabular data.
+
+---
+
+# 25. Object Arrays
+
+## Definition
+
+An object array stores references to objects of a compatible reference type.
+
+## Example
+
+```java
+class Employee {
+
+    private final int id;
+
+    private final String name;
+
+    Employee(int id, String name) {
+
+        this.id = id;
+
+        this.name = name;
+    }
+
+    @Override
+    public String toString() {
+
+        return id + " " + name;
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Employee[] employees = {
+
+                new Employee(101, "Nilesh"),
+
+                new Employee(102, "Rahul")
+        };
+
+        for (Employee employee : employees) {
+
+            System.out.println(employee);
+        }
+    }
+}
+```
+
+## Array Covariance
+
+Java reference arrays are covariant.
+
+```java
+Object[] values = new String[3];
+
+values[0] = "Java";
+```
+
+The following compiles but fails at runtime:
+
+```java
+values[1] = 100;
+```
+
+Result:
+
+```text
+ArrayStoreException
+```
+
+The actual array is a String array and cannot store an Integer.
+
+---
+
+# 26. Arrays Utility Class
+
+## Definition
+
+java.util.Arrays is a utility class containing static methods for sorting, searching, comparing, copying, filling and processing arrays.
+
+## Import
+
+```java
+import java.util.Arrays;
+```
+
+## Important Methods
+
+| Method | Purpose |
+|---|---|
+| sort() | Sorts an array |
+| parallelSort() | Sorts using a parallel-capable algorithm |
+| binarySearch() | Searches sorted array |
+| equals() | Compares corresponding elements |
+| deepEquals() | Recursively compares nested arrays |
+| compare() | Lexicographically compares arrays |
+| compareUnsigned() | Compares supported unsigned primitive values |
+| mismatch() | Returns first differing index |
+| fill() | Assigns values to elements |
+| copyOf() | Copies array with specified length |
+| copyOfRange() | Copies specified range |
+| toString() | Converts array contents into text |
+| deepToString() | Converts nested arrays into text |
+| hashCode() | Calculates content-based hash |
+| deepHashCode() | Calculates nested content hash |
+| asList() | Returns fixed-size List view |
+| stream() | Creates supported array stream |
+| spliterator() | Creates Spliterator |
+| setAll() | Generates values for array elements |
+| parallelSetAll() | Generates values in parallel |
+| parallelPrefix() | Performs cumulative operations |
+
+## 26.1 sort()
+
+```java
+int[] numbers = {50, 10, 40, 20};
+
+Arrays.sort(numbers);
+
+System.out.println(Arrays.toString(numbers));
+```
+
+Output:
+
+```text
+[10, 20, 40, 50]
+```
+
+## Sorting a Range
+
+```java
+Arrays.sort(numbers, 1, 3);
+```
+
+The starting index is inclusive.
+
+The ending index is exclusive.
+
+## Descending Sorting
+
+```java
+Integer[] numbers = {10, 50, 20, 40};
+
+Arrays.sort(numbers, java.util.Comparator.reverseOrder());
+```
+
+Comparator-based sorting requires reference arrays.
+
+## Internal Sorting Algorithms
+
+In modern OpenJDK:
+
+- Primitive array sorting uses specialized algorithms, commonly including dual-pivot quicksort and other optimized techniques.
+- Object array sorting is stable and commonly uses TimSort or related implementation paths.
+
+The exact implementation depends on Java version, array type and input characteristics.
+
+## 26.2 parallelSort()
+
+```java
+int[] numbers = {50, 20, 10, 40};
+
+Arrays.parallelSort(numbers);
+```
+
+May use parallel sorting for sufficiently large arrays.
+
+It is not guaranteed to be faster for small arrays.
+
+## 26.3 binarySearch()
+
+```java
+int[] numbers = {10, 20, 30, 40};
+
+int index = Arrays.binarySearch(numbers, 30);
+
+System.out.println(index);
+```
+
+Output:
+
+```text
+2
+```
+
+The array must already be sorted according to the appropriate ordering.
+
+## When Element Is Not Found
+
+```java
+int[] numbers = {10, 20, 30, 40};
+
+System.out.println(Arrays.binarySearch(numbers, 25));
+```
+
+Output:
+
+```text
+-3
+```
+
+Formula:
+
+```text
+Return value = -(insertion point) - 1
+```
+
+## 26.4 equals()
+
+```java
+int[] a = {1, 2, 3};
+
+int[] b = {1, 2, 3};
+
+System.out.println(Arrays.equals(a, b));
+```
+
+Output:
+
+```text
+true
+```
+
+## 26.5 deepEquals()
+
+```java
+int[][] a = {{1, 2}, {3, 4}};
+
+int[][] b = {{1, 2}, {3, 4}};
+
+System.out.println(Arrays.deepEquals(a, b));
+```
+
+Output:
+
+```text
+true
+```
+
+## 26.6 fill()
+
+```java
+int[] numbers = new int[5];
+
+Arrays.fill(numbers, 100);
+
+System.out.println(Arrays.toString(numbers));
+```
+
+Output:
+
+```text
+[100, 100, 100, 100, 100]
+```
+
+## 26.7 copyOf()
+
+```java
+int[] original = {10, 20, 30};
+
+int[] copy = Arrays.copyOf(original, 5);
+```
+
+Result:
+
+```text
+[10, 20, 30, 0, 0]
+```
+
+## 26.8 copyOfRange()
+
+```java
+int[] numbers = {10, 20, 30, 40, 50};
+
+int[] result = Arrays.copyOfRange(numbers, 1, 4);
+```
+
+Result:
+
+```text
+[20, 30, 40]
+```
+
+## 26.9 toString()
+
+```java
+System.out.println(
+        Arrays.toString(new int[]{1, 2, 3})
+);
+```
+
+Output:
+
+```text
+[1, 2, 3]
+```
+
+## 26.10 deepToString()
+
+```java
+int[][] matrix = {{1, 2}, {3, 4}};
+
+System.out.println(Arrays.deepToString(matrix));
+```
+
+Output:
+
+```text
+[[1, 2], [3, 4]]
+```
+
+## 26.11 asList()
+
+```java
+String[] names = {"Java", "Spring", "React"};
+
+java.util.List<String> list = Arrays.asList(names);
+```
+
+The returned List is fixed-size and backed by the original array.
+
+```java
+list.set(0, "Python");
+
+System.out.println(names[0]);
+```
+
+Output:
+
+```text
+Python
+```
+
+Adding or removing elements through this List is unsupported.
+
+## Primitive Array Problem
+
+```java
+int[] numbers = {1, 2, 3};
+
+var list = Arrays.asList(numbers);
+
+System.out.println(list.size());
+```
+
+Output:
+
+```text
+1
+```
+
+The entire int array is treated as one reference element.
+
+Correct conversion:
+
+```java
+var list = Arrays.stream(numbers)
+        .boxed()
+        .toList();
+```
+
+## 26.12 stream()
+
+```java
+int[] numbers = {10, 20, 30};
+
+int sum = Arrays.stream(numbers).sum();
+```
+
+## 26.13 compare()
+
+```java
+int[] a = {1, 2, 3};
+
+int[] b = {1, 2, 4};
+
+System.out.println(Arrays.compare(a, b));
+```
+
+Output:
+
+```text
+-1
+```
+
+## 26.14 mismatch()
+
+```java
+int[] a = {1, 2, 3};
+
+int[] b = {1, 5, 3};
+
+System.out.println(Arrays.mismatch(a, b));
+```
+
+Output:
+
+```text
+1
+```
+
+Returns -1 when arrays are equal.
+
+## 26.15 setAll()
+
+```java
+int[] numbers = new int[5];
+
+Arrays.setAll(numbers, i -> i * 10);
+```
+
+Result:
+
+```text
+[0, 10, 20, 30, 40]
+```
+
+## 26.16 parallelSetAll()
+
+```java
+int[] numbers = new int[5];
+
+Arrays.parallelSetAll(numbers, i -> i * i);
+```
+
+Result:
+
+```text
+[0, 1, 4, 9, 16]
+```
+
+## 26.17 parallelPrefix()
+
+```java
+int[] numbers = {1, 2, 3, 4};
+
+Arrays.parallelPrefix(numbers, Integer::sum);
+```
+
+Result:
+
+```text
+[1, 3, 6, 10]
+```
+
+The operation should be associative and side-effect-free.
+
+## Complete Arrays Methods Program
+
+```java
+import java.util.Arrays;
+import java.util.List;
+
+public class Arrays_Method {
+
+    public static void main(String[] args) {
+
+        int[] numbers = {50, 10, 30, 20, 40};
+
+        System.out.println("Original: "
+                + Arrays.toString(numbers));
+
+        Arrays.sort(numbers);
+
+        System.out.println("Sorted: "
+                + Arrays.toString(numbers));
+
+        Arrays.parallelSort(numbers);
+
+        System.out.println("Parallel sorted: "
+                + Arrays.toString(numbers));
+
+        System.out.println("Search: "
+                + Arrays.binarySearch(numbers, 30));
+
+        int[] copy = Arrays.copyOf(numbers, numbers.length);
+
+        System.out.println("Equals: "
+                + Arrays.equals(numbers, copy));
+
+        System.out.println("Compare: "
+                + Arrays.compare(numbers, copy));
+
+        System.out.println("Mismatch: "
+                + Arrays.mismatch(numbers, copy));
+
+        System.out.println("Hash code: "
+                + Arrays.hashCode(numbers));
+
+        System.out.println("Copy: "
+                + Arrays.toString(copy));
+
+        System.out.println("Copy range: "
+                + Arrays.toString(
+                        Arrays.copyOfRange(numbers, 1, 4)
+                ));
+
+        int[] filled = new int[5];
+
+        Arrays.fill(filled, 100);
+
+        System.out.println("Filled: "
+                + Arrays.toString(filled));
+
+        Arrays.setAll(filled, i -> i * 10);
+
+        System.out.println("Set all: "
+                + Arrays.toString(filled));
+
+        Arrays.parallelSetAll(filled, i -> i * i);
+
+        System.out.println("Parallel set all: "
+                + Arrays.toString(filled));
+
+        int[] prefix = {1, 2, 3, 4};
+
+        Arrays.parallelPrefix(prefix, Integer::sum);
+
+        System.out.println("Prefix: "
+                + Arrays.toString(prefix));
+
+        int[][] matrix = {{1, 2}, {3, 4}};
+
+        int[][] matrix2 = {{1, 2}, {3, 4}};
+
+        System.out.println("Deep equals: "
+                + Arrays.deepEquals(matrix, matrix2));
+
+        System.out.println("Deep hash: "
+                + Arrays.deepHashCode(matrix));
+
+        System.out.println("Deep String: "
+                + Arrays.deepToString(matrix));
+
+        List<String> skills =
+                Arrays.asList("Java", "SQL", "React");
+
+        System.out.println("List: " + skills);
+
+        System.out.println("Sum: "
+                + Arrays.stream(numbers).sum());
+
+        System.out.println("Average: "
+                + Arrays.stream(numbers).average().orElse(0));
+
+        System.out.println("Maximum: "
+                + Arrays.stream(numbers).max().orElse(0));
+
+        System.out.println("Minimum: "
+                + Arrays.stream(numbers).min().orElse(0));
+    }
+}
+```
+
+---
+
+# 27. Array Copying
+
+## Reference Assignment
+
+```java
+int[] a = {1, 2, 3};
+
+int[] b = a;
+```
+
+No new array is created.
+
+## clone()
+
+```java
+int[] b = a.clone();
+```
+
+Creates a new array with copied elements.
+
+## Arrays.copyOf()
+
+```java
+int[] b = Arrays.copyOf(a, a.length);
+```
+
+## System.arraycopy()
+
+```java
+int[] source = {10, 20, 30};
+
+int[] destination = new int[3];
+
+System.arraycopy(
+        source,
+        0,
+        destination,
+        0,
+        source.length
+);
+```
+
+## Parameters
+
+```text
+source
+source starting index
+destination
+destination starting index
+number of elements
+```
+
+## Shallow Copy
+
+For reference arrays, copying elements copies references.
+
+```java
+int[][] original = {{1, 2}, {3, 4}};
+
+int[][] copy = original.clone();
+
+copy[0][0] = 100;
+
+System.out.println(original[0][0]);
+```
+
+Output:
+
+```text
+100
+```
+
+The inner arrays are shared.
+
+## Deep Copy of Two-Dimensional Array
+
+```java
+int[][] original = {{1, 2}, {3, 4}};
+
+int[][] copy = new int[original.length][];
+
+for (int i = 0; i < original.length; i++) {
+
+    copy[i] = original[i].clone();
+}
+```
+
+## Comparison
+
+| Method | New Array | Changes Length | Nested Deep Copy |
+|---|---|---|---|
+| Assignment | No | No | No |
+| clone() | Yes | No | No |
+| Arrays.copyOf() | Yes | Yes | No |
+| Arrays.copyOfRange() | Yes | Yes | No |
+| System.arraycopy() | No, destination supplied | No | No |
+| Manual recursive copy | Yes | Possible | Possible |
+
+---
+
+# 28. Array vs ArrayList
+
+| Feature | Array | ArrayList |
+|---|---|---|
+| Size | Fixed | Dynamic |
+| Primitive storage | Yes | Uses wrapper types |
+| Access | O(1) | O(1) |
+| Append | Requires available slot | Amortized O(1) |
+| Middle insertion | O(n) shifting | O(n) shifting |
+| Length method | length | size() |
+| Type system | Covariant reference arrays | Invariant generics |
+| Package | Language feature | java.util |
+| Multidimensional support | Arrays of arrays | Nested Lists |
+| Memory | Often lower overhead | Additional storage overhead |
+
+## Array to ArrayList
+
+```java
+String[] skills = {"Java", "SQL", "React"};
+
+java.util.ArrayList<String> list =
+        new java.util.ArrayList<>(
+                Arrays.asList(skills)
+        );
+```
+
+## ArrayList to Array
+
+```java
+String[] result = list.toArray(String[]::new);
+```
+
+---
+
+# PART 3: SEARCHING AND SORTING
+
+---
+
+# 29. Searching Algorithms
+
+## Definition
+
+Searching is the process of finding a target element within a data structure.
+
+Major searching algorithms:
+
+- Linear Search
+- Binary Search
+
+## 29.1 Linear Search
+
+### Definition
+
+Linear search examines elements sequentially until the target is found or all elements have been checked.
+
+### Algorithm
+
+1. Start at index zero.
+2. Compare current element with target.
+3. Return index if matched.
+4. Otherwise continue.
+5. Return -1 if not found.
+
+### Program
+
+```java
+public class LinearSearch {
+
+    static int search(int[] arr, int target) {
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] == target) {
+
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {40, 10, 30, 20};
+
+        System.out.println(search(arr, 30));
+    }
+}
+```
+
+Output:
+
+```text
+2
+```
+
+### Complexity
+
+| Case | Time |
+|---|---|
+| Best | O(1) |
+| Average | O(n) |
+| Worst | O(n) |
+| Auxiliary space | O(1) |
+
+## 29.2 Binary Search
+
+### Definition
+
+Binary search finds a target in sorted data by repeatedly dividing the search range into two halves.
+
+### Internal Working
+
+```text
+Array: [10, 20, 30, 40, 50, 60, 70]
+
+Target: 60
+
+Step 1:
+
+Middle = 40
+
+60 > 40
+
+Search right half.
+
+Step 2:
+
+Right half = [50, 60, 70]
+
+Middle = 60
+
+Target found.
+```
+
+### Program
+
+```java
+public class BinarySearch {
+
+    static int search(int[] arr, int target) {
+
+        int low = 0;
+
+        int high = arr.length - 1;
+
+        while (low <= high) {
+
+            int mid = low + (high - low) / 2;
+
+            if (arr[mid] == target) {
+
+                return mid;
+            }
+
+            if (arr[mid] < target) {
+
+                low = mid + 1;
+
+            } else {
+
+                high = mid - 1;
+            }
+        }
+
+        return -1;
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {10, 20, 30, 40, 50};
+
+        System.out.println(search(arr, 40));
+    }
+}
+```
+
+Output:
+
+```text
+3
+```
+
+### Why Use Safe Middle Calculation?
+
+```java
+int mid = low + (high - low) / 2;
+```
+
+Avoids potential integer overflow from:
+
+```java
+int mid = (low + high) / 2;
+```
+
+### Complexity
+
+| Case | Time |
+|---|---|
+| Best | O(1) |
+| Average | O(log n) |
+| Worst | O(log n) |
+| Iterative auxiliary space | O(1) |
+| Recursive auxiliary space | O(log n) |
+
+## Linear Search vs Binary Search
+
+| Feature | Linear Search | Binary Search |
+|---|---|---|
+| Sorted data required | No | Yes |
+| Worst time | O(n) | O(log n) |
+| Approach | Sequential | Divide search range |
+| Implementation | Simple | Moderate |
+| Suitable for | Unsorted or small data | Sorted searchable data |
+
+---
+
+# 30. Sorting Algorithms
+
+## Definition
+
+Sorting is the process of arranging elements according to a specified order.
+
+Common orders:
+
+- Ascending
+- Descending
+- Lexicographic
+- Custom comparator ordering
+
+## Stable Sorting
+
+A stable sorting algorithm preserves the original relative order of elements with equal sorting keys.
+
+## In-Place Sorting
+
+An in-place algorithm uses little additional memory, typically excluding or separately accounting for recursion stack usage.
+
+---
+
+## 30.1 Bubble Sort
+
+### Definition
+
+Bubble sort repeatedly compares adjacent elements and swaps them when they are in the wrong order.
+
+### Internal Working
+
+```text
+Initial: [5, 3, 2, 4]
+
+Pass 1:
+
+[3, 5, 2, 4]
+
+[3, 2, 5, 4]
+
+[3, 2, 4, 5]
+
+Pass 2:
+
+[2, 3, 4, 5]
+```
+
+### Program
+
+```java
+import java.util.Arrays;
+
+public class BubbleSort {
+
+    static void sort(int[] arr) {
+
+        for (int i = 0; i < arr.length - 1; i++) {
+
+            boolean swapped = false;
+
+            for (int j = 0; j < arr.length - i - 1; j++) {
+
+                if (arr[j] > arr[j + 1]) {
+
+                    int temp = arr[j];
+
+                    arr[j] = arr[j + 1];
+
+                    arr[j + 1] = temp;
+
+                    swapped = true;
+                }
+            }
+
+            if (!swapped) {
+
+                break;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {5, 3, 2, 4};
+
+        sort(arr);
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+Complexity:
+
+- Best: O(n), with early termination.
+- Average: O(n²).
+- Worst: O(n²).
+- Auxiliary space: O(1).
+- Stable: Yes, with strict comparison.
+
+---
+
+## 30.2 Selection Sort
+
+### Definition
+
+Selection sort repeatedly finds the smallest element in the unsorted portion and places it at the beginning of that portion.
+
+### Program
+
+```java
+import java.util.Arrays;
+
+public class SelectionSort {
+
+    static void sort(int[] arr) {
+
+        for (int i = 0; i < arr.length - 1; i++) {
+
+            int minIndex = i;
+
+            for (int j = i + 1; j < arr.length; j++) {
+
+                if (arr[j] < arr[minIndex]) {
+
+                    minIndex = j;
+                }
+            }
+
+            int temp = arr[i];
+
+            arr[i] = arr[minIndex];
+
+            arr[minIndex] = temp;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {64, 25, 12, 22, 11};
+
+        sort(arr);
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+Complexity:
+
+- Best: O(n²).
+- Average: O(n²).
+- Worst: O(n²).
+- Auxiliary space: O(1).
+- Stable: No, for the standard swap-based implementation.
+
+---
+
+## 30.3 Insertion Sort
+
+### Definition
+
+Insertion sort builds a sorted portion of the array by inserting each next element into its correct position.
+
+### Program
+
+```java
+import java.util.Arrays;
+
+public class InsertionSort {
+
+    static void sort(int[] arr) {
+
+        for (int i = 1; i < arr.length; i++) {
+
+            int key = arr[i];
+
+            int j = i - 1;
+
+            while (j >= 0 && arr[j] > key) {
+
+                arr[j + 1] = arr[j];
+
+                j--;
+            }
+
+            arr[j + 1] = key;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {5, 2, 4, 6, 1, 3};
+
+        sort(arr);
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+Complexity:
+
+- Best: O(n).
+- Average: O(n²).
+- Worst: O(n²).
+- Auxiliary space: O(1).
+- Stable: Yes, with strict comparison.
+
+---
+
+## 30.4 Merge Sort
+
+### Definition
+
+Merge sort is a divide-and-conquer algorithm that recursively divides an array into smaller parts, sorts them and merges the sorted parts.
+
+### Internal Working
+
+```text
+          [8, 3, 5, 2]
+              |
+       +------+------+
+       |             |
+     [8, 3]        [5, 2]
+       |             |
+    [8] [3]       [5] [2]
+       |             |
+     [3, 8]        [2, 5]
+       |             |
+       +------+------+
+              |
+        [2, 3, 5, 8]
+```
+
+### Program
+
+```java
+import java.util.Arrays;
+
+public class MergeSort {
+
+    static void sort(int[] arr, int left, int right) {
+
+        if (left >= right) {
+
+            return;
+        }
+
+        int mid = left + (right - left) / 2;
+
+        sort(arr, left, mid);
+
+        sort(arr, mid + 1, right);
+
+        merge(arr, left, mid, right);
+    }
+
+    static void merge(
+            int[] arr,
+            int left,
+            int mid,
+            int right) {
+
+        int[] temp = new int[right - left + 1];
+
+        int i = left;
+
+        int j = mid + 1;
+
+        int k = 0;
+
+        while (i <= mid && j <= right) {
+
+            if (arr[i] <= arr[j]) {
+
+                temp[k++] = arr[i++];
+
+            } else {
+
+                temp[k++] = arr[j++];
+            }
+        }
+
+        while (i <= mid) {
+
+            temp[k++] = arr[i++];
+        }
+
+        while (j <= right) {
+
+            temp[k++] = arr[j++];
+        }
+
+        System.arraycopy(
+                temp, 0, arr, left, temp.length
+        );
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {8, 3, 5, 2};
+
+        sort(arr, 0, arr.length - 1);
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+Complexity:
+
+- Best: O(n log n).
+- Average: O(n log n).
+- Worst: O(n log n).
+- Auxiliary space: O(n).
+- Stable: Yes.
+
+---
+
+## 30.5 Quick Sort
+
+### Definition
+
+Quick sort is a divide-and-conquer algorithm that selects a pivot and partitions elements around it before recursively sorting the partitions.
+
+### Program
+
+```java
+import java.util.Arrays;
+
+public class QuickSort {
+
+    static void sort(int[] arr, int low, int high) {
+
+        if (low < high) {
+
+            int pivotIndex = partition(arr, low, high);
+
+            sort(arr, low, pivotIndex - 1);
+
+            sort(arr, pivotIndex + 1, high);
+        }
+    }
+
+    static int partition(int[] arr, int low, int high) {
+
+        int pivot = arr[high];
+
+        int i = low - 1;
+
+        for (int j = low; j < high; j++) {
+
+            if (arr[j] <= pivot) {
+
+                i++;
+
+                swap(arr, i, j);
+            }
+        }
+
+        swap(arr, i + 1, high);
+
+        return i + 1;
+    }
+
+    static void swap(int[] arr, int i, int j) {
+
+        int temp = arr[i];
+
+        arr[i] = arr[j];
+
+        arr[j] = temp;
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {10, 7, 8, 9, 1, 5};
+
+        sort(arr, 0, arr.length - 1);
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+Complexity:
+
+- Best: O(n log n).
+- Average: O(n log n).
+- Worst: O(n²).
+- Average recursion space: O(log n).
+- Worst recursion space: O(n).
+- Stable: No, for this implementation.
+
+---
+
+## 30.6 Counting Sort
+
+### Definition
+
+Counting sort sorts integer values by counting their occurrences rather than directly comparing elements.
+
+It is useful when the value range is reasonably small.
+
+### Program
+
+```java
+import java.util.Arrays;
+
+public class CountingSort {
+
+    static void sort(int[] arr, int maxValue) {
+
+        int[] count = new int[maxValue + 1];
+
+        for (int value : arr) {
+
+            count[value]++;
+        }
+
+        int index = 0;
+
+        for (int i = 0; i < count.length; i++) {
+
+            while (count[i] > 0) {
+
+                arr[index++] = i;
+
+                count[i]--;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {4, 2, 2, 8, 3, 3, 1};
+
+        sort(arr, 8);
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+This implementation assumes nonnegative values within the supplied maximum.
+
+Complexity:
+
+- Time: O(n + k).
+- Auxiliary space: O(k).
+- k represents the supported value range.
+
+---
+
+# 31. Sorting Algorithm Comparison
+
+| Algorithm | Best | Average | Worst | Auxiliary Space | Stable |
+|---|---|---|---|---|---|
+| Bubble | O(n) | O(n²) | O(n²) | O(1) | Yes |
+| Selection | O(n²) | O(n²) | O(n²) | O(1) | No |
+| Insertion | O(n) | O(n²) | O(n²) | O(1) | Yes |
+| Merge | O(n log n) | O(n log n) | O(n log n) | O(n) | Yes |
+| Quick | O(n log n) | O(n log n) | O(n²) | O(log n) average stack | No |
+| Heap | O(n log n) | O(n log n) | O(n log n) | O(1) iterative | No |
+| Counting | O(n+k) | O(n+k) | O(n+k) | O(k) or O(n+k) | Depends on implementation |
+
+---
+
+# PART 4: IMPORTANT DSA TECHNIQUES
+
+---
+
+# 32. Two Pointer Technique
+
+## Definition
+
+The two pointer technique uses two indexes to traverse or process a sequence efficiently.
+
+It often reduces nested-loop solutions from O(n²) to O(n).
+
+## Common Types
+
+- Opposite-direction pointers.
+- Same-direction pointers.
+- Fast and slow pointers.
+
+## Opposite-Direction Example
+
+```text
+Array: [1, 2, 3, 4, 5]
+
+        L           R
+
+Move pointers according to the condition.
+```
+
+## Applications
+
+- Reverse array.
+- Palindrome checking.
+- Pair sum in sorted array.
+- Remove duplicates from sorted array.
+- Move zeros.
+- Merge sorted arrays.
+- Container With Most Water.
+
+## Pair Sum in Sorted Array
+
+```java
+public class Main {
+
+    static boolean hasPair(int[] arr, int target) {
+
+        int left = 0;
+
+        int right = arr.length - 1;
+
+        while (left < right) {
+
+            long sum = (long) arr[left] + arr[right];
+
+            if (sum == target) {
+
+                return true;
+            }
+
+            if (sum < target) {
+
+                left++;
+
+            } else {
+
+                right--;
+            }
+        }
+
+        return false;
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {1, 2, 3, 4, 5};
+
+        System.out.println(hasPair(arr, 7));
+    }
+}
+```
+
+Time: O(n).
+
+Auxiliary space: O(1).
+
+---
+
+# 33. Sliding Window Technique
+
+## Definition
+
+Sliding window maintains a contiguous range of elements and updates the range as it moves through a sequence.
+
+It avoids recalculating overlapping subarrays or substrings.
+
+## Types
+
+### Fixed-Size Window
+
+The window length remains constant.
+
+Example:
+
+Find the maximum sum of any subarray of size k.
+
+### Variable-Size Window
+
+The window expands and contracts according to a condition.
+
+Example:
+
+Find the longest substring without repeated characters.
+
+## Fixed-Size Window Example
+
+```text
+Array: [2, 1, 5, 1, 3, 2]
+
+k = 3
+
+Window 1: [2, 1, 5] = 8
+
+Window 2: [1, 5, 1] = 7
+
+Window 3: [5, 1, 3] = 9
+
+Window 4: [1, 3, 2] = 6
+
+Maximum = 9
+```
+
+## Program
+
+```java
+public class Main {
+
+    static long maxSum(int[] arr, int k) {
+
+        if (k <= 0 || k > arr.length) {
+
+            throw new IllegalArgumentException(
+                    "Invalid window size"
+            );
+        }
+
+        long windowSum = 0;
+
+        for (int i = 0; i < k; i++) {
+
+            windowSum += arr[i];
+        }
+
+        long max = windowSum;
+
+        for (int i = k; i < arr.length; i++) {
+
+            windowSum += (long) arr[i] - arr[i - k];
+
+            max = Math.max(max, windowSum);
+        }
+
+        return max;
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {2, 1, 5, 1, 3, 2};
+
+        System.out.println(maxSum(arr, 3));
+    }
+}
+```
+
+Output:
+
+```text
+9
+```
+
+Time: O(n).
+
+Auxiliary space: O(1).
+
+## Variable-Size Window Example
+
+Longest substring without repeating characters:
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class Main {
+
+    static int longestSubstring(String text) {
+
+        Map<Character, Integer> lastSeen =
+                new HashMap<>();
+
+        int left = 0;
+
+        int maxLength = 0;
+
+        for (int right = 0; right < text.length(); right++) {
+
+            char ch = text.charAt(right);
+
+            if (lastSeen.containsKey(ch)) {
+
+                left = Math.max(
+                        left,
+                        lastSeen.get(ch) + 1
+                );
+            }
+
+            lastSeen.put(ch, right);
+
+            maxLength = Math.max(
+                    maxLength,
+                    right - left + 1
+            );
+        }
+
+        return maxLength;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(
+                longestSubstring("abcabcbb")
+        );
+    }
+}
+```
+
+Output:
+
+```text
+3
+```
+
+Time: Expected O(n).
+
+Auxiliary space: O(k), where k is the number of distinct code units.
+
+---
+
+# 34. Prefix Sum Technique
+
+## Definition
+
+Prefix sum precomputes cumulative sums so that range-sum queries can be answered efficiently.
+
+## Example
+
+```text
+Array:       [2, 4, 6, 8]
+
+Prefix:   [0, 2, 6, 12, 20]
+```
+
+## Formula
+
+```text
+prefix[i + 1] = prefix[i] + arr[i]
+```
+
+For an inclusive range from left to right:
+
+```text
+Range sum = prefix[right + 1] - prefix[left]
+```
+
+## Program
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        int[] arr = {2, 4, 6, 8};
+
+        long[] prefix = new long[arr.length + 1];
+
+        for (int i = 0; i < arr.length; i++) {
+
+            prefix[i + 1] = prefix[i] + arr[i];
+        }
+
+        int left = 1;
+
+        int right = 3;
+
+        System.out.println(
+                prefix[right + 1] - prefix[left]
+        );
+    }
+}
+```
+
+Output:
+
+```text
+18
+```
+
+Complexity:
+
+- Preprocessing: O(n).
+- Each range query: O(1).
+- Auxiliary space: O(n).
+
+---
+
+# 35. Kadane's Algorithm
+
+## Definition
+
+Kadane's algorithm finds the maximum sum of a nonempty contiguous subarray in linear time.
+
+## Internal Working
+
+At each element, decide whether to:
+
+- Extend the previous subarray.
+- Start a new subarray.
+
+Formula:
+
+```text
+current = max(arr[i], current + arr[i])
+
+best = max(best, current)
+```
+
+## Program
+
+```java
+public class Main {
+
+    static long maxSubarraySum(int[] arr) {
+
+        if (arr.length == 0) {
+
+            throw new IllegalArgumentException(
+                    "Array cannot be empty"
+            );
+        }
+
+        long current = arr[0];
+
+        long best = arr[0];
+
+        for (int i = 1; i < arr.length; i++) {
+
+            current = Math.max(
+                    arr[i],
+                    current + arr[i]
+            );
+
+            best = Math.max(best, current);
+        }
+
+        return best;
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+
+        System.out.println(maxSubarraySum(arr));
+    }
+}
+```
+
+Output:
+
+```text
+6
+```
+
+Maximum subarray:
+
+```text
+[4, -1, 2, 1]
+```
+
+Time: O(n).
+
+Auxiliary space: O(1).
+
+---
+
+# 36. Hashing Technique
+
+## Definition
+
+Hashing uses hash-based data structures to store and retrieve information efficiently.
+
+Common Java structures:
+
+- HashMap
+- HashSet
+- LinkedHashMap
+- LinkedHashSet
+
+## Applications
+
+- Character frequency.
+- Duplicate detection.
+- Two Sum.
+- Anagram checking.
+- First non-repeating character.
+- Intersection of arrays.
+
+## Frequency Example
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        String text = "banana";
+
+        Map<Character, Integer> frequency =
+                new HashMap<>();
+
+        for (char ch : text.toCharArray()) {
+
+            frequency.merge(ch, 1, Integer::sum);
+        }
+
+        System.out.println(frequency);
+    }
+}
+```
+
+HashMap does not guarantee iteration order.
+
+Expected counts:
+
+```text
+b = 1
+
+a = 3
+
+n = 2
+```
+
+Expected time: O(n).
+
+Auxiliary space: O(k).
+
+---
+
+# 37. Time Complexity of String Operations
+
+Typical complexity for modern Java implementations.
+
+| Operation | Time Complexity |
+|---|---|
+| length() | O(1) |
+| charAt() | O(1) |
+| equals() | O(n) worst case |
+| compareTo() | O(min(n,m)) worst case |
+| concat() | O(n+m) generally |
+| substring() | O(k) for a copied substring |
+| toCharArray() | O(n) |
+| toUpperCase() | O(n) generally |
+| toLowerCase() | O(n) generally |
+| trim() | O(n) worst case |
+| hashCode() | O(n) initially, commonly cached |
+| contains() | Depends on search implementation |
+| split() | Depends on pattern and input |
+| replaceAll() | Depends on regex complexity |
+| StringBuilder append(char) | Amortized O(1) |
+| StringBuilder insert() | O(n) worst case |
+| StringBuilder delete() | O(n) worst case |
+| StringBuilder reverse() | O(n) |
+| StringBuilder toString() | O(n) generally |
+
+---
+
+# 38. Time Complexity of Array Operations
+
+| Operation | Time Complexity |
+|---|---|
+| Access by index | O(1) |
+| Update by index | O(1) |
+| Traversal | O(n) |
+| Linear search | O(n) |
+| Binary search | O(log n) |
+| Copy | O(n) |
+| Insert with shifting | O(n) |
+| Delete with shifting | O(n) |
+| Reverse | O(n) |
+| Find minimum | O(n) |
+| Find maximum | O(n) |
+| Comparison | O(n) worst case |
+| Merge two sorted arrays | O(n+m) |
+| Prefix sum preprocessing | O(n) |
+| Prefix range query | O(1) |
+
+---
+
+# PART 5: 50 IMPORTANT CODING PROGRAMS
+
+## Instructions
+
+Each program is independent.
+
+Save each program in a separate Java file matching its public class name.
+
+Most String interview programs below assume ordinary ASCII or UTF-16 code-unit input unless otherwise specified.
+
+For fully Unicode-aware text processing, use codePoints() and appropriate Unicode normalization or grapheme segmentation.
+
+---
+
+# STRING CODING PROGRAMS
+
+---
+
+## Program 1: Reverse a String
+
+```java
+public class Program01 {
+
+    public static void main(String[] args) {
+
+        String text = "Java";
+
+        String reversed =
+                new StringBuilder(text).reverse().toString();
+
+        System.out.println(reversed);
+    }
+}
+```
+
+Output: avaJ
+
+Time: O(n).
+
+Space: O(n).
+
+---
+
+## Program 2: Reverse String Without reverse()
+
+```java
+public class Program02 {
+
+    public static void main(String[] args) {
+
+        char[] arr = "Java".toCharArray();
+
+        int left = 0;
+
+        int right = arr.length - 1;
+
+        while (left < right) {
+
+            char temp = arr[left];
+
+            arr[left++] = arr[right];
+
+            arr[right--] = temp;
+        }
+
+        System.out.println(new String(arr));
+    }
+}
+```
+
+Output: avaJ
+
+Time: O(n).
+
+Space: O(n), including character array.
+
+---
+
+## Program 3: Palindrome String
+
+```java
+public class Program03 {
+
+    public static void main(String[] args) {
+
+        String text = "madam";
+
+        int left = 0;
+
+        int right = text.length() - 1;
+
+        boolean palindrome = true;
+
+        while (left < right) {
+
+            if (text.charAt(left++)
+                    != text.charAt(right--)) {
+
+                palindrome = false;
+
+                break;
+            }
+        }
+
+        System.out.println(palindrome);
+    }
+}
+```
+
+Output: true
+
+Time: O(n).
+
+Space: O(1).
+
+---
+
+## Program 4: Count Vowels and Consonants
+
+```java
+public class Program04 {
+
+    public static void main(String[] args) {
+
+        String text = "Java Developer"
+                .toLowerCase(java.util.Locale.ROOT);
+
+        int vowels = 0;
+
+        int consonants = 0;
+
+        for (char ch : text.toCharArray()) {
+
+            if (ch >= 'a' && ch <= 'z') {
+
+                if ("aeiou".indexOf(ch) >= 0) {
+
+                    vowels++;
+
+                } else {
+
+                    consonants++;
+                }
+            }
+        }
+
+        System.out.println("Vowels: " + vowels);
+
+        System.out.println("Consonants: " + consonants);
+    }
+}
+```
+
+Output:
+
+```text
+Vowels: 6
+Consonants: 7
+```
+
+Time: O(n).
+
+---
+
+## Program 5: Count Words
+
+```java
+public class Program05 {
+
+    public static void main(String[] args) {
+
+        String text = "Java is a programming language";
+
+        int count = text.isBlank()
+                ? 0
+                : text.strip().split("\\s+").length;
+
+        System.out.println(count);
+    }
+}
+```
+
+Output: 5
+
+---
+
+## Program 6: Character Frequency
+
+```java
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class Program06 {
+
+    public static void main(String[] args) {
+
+        String text = "banana";
+
+        Map<Character, Integer> map =
+                new LinkedHashMap<>();
+
+        for (char ch : text.toCharArray()) {
+
+            map.merge(ch, 1, Integer::sum);
+        }
+
+        System.out.println(map);
+    }
+}
+```
+
+Output: {b=1, a=3, n=2}
+
+Expected time: O(n).
+
+---
+
+## Program 7: Duplicate Characters
+
+```java
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class Program07 {
+
+    public static void main(String[] args) {
+
+        Map<Character, Integer> map =
+                new LinkedHashMap<>();
+
+        for (char ch : "programming".toCharArray()) {
+
+            map.merge(ch, 1, Integer::sum);
+        }
+
+        map.forEach((ch, count) -> {
+
+            if (count > 1) {
+
+                System.out.println(ch + ": " + count);
+            }
+        });
+    }
+}
+```
+
+Output:
+
+```text
+r: 2
+g: 2
+m: 2
+```
+
+---
+
+## Program 8: Remove Duplicate Characters
+
+```java
+import java.util.HashSet;
+import java.util.Set;
+
+public class Program08 {
+
+    public static void main(String[] args) {
+
+        Set<Character> seen = new HashSet<>();
+
+        StringBuilder result = new StringBuilder();
+
+        for (char ch : "programming".toCharArray()) {
+
+            if (seen.add(ch)) {
+
+                result.append(ch);
+            }
+        }
+
+        System.out.println(result);
+    }
+}
+```
+
+Output: progamin
+
+---
+
+## Program 9: First Non-Repeating Character
+
+```java
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class Program09 {
+
+    public static void main(String[] args) {
+
+        Map<Character, Integer> map =
+                new LinkedHashMap<>();
+
+        for (char ch : "swiss".toCharArray()) {
+
+            map.merge(ch, 1, Integer::sum);
+        }
+
+        for (var entry : map.entrySet()) {
+
+            if (entry.getValue() == 1) {
+
+                System.out.println(entry.getKey());
+
+                return;
+            }
+        }
+
+        System.out.println("No unique character");
+    }
+}
+```
+
+Output: w
+
+---
+
+## Program 10: First Repeating Character
+
+Find the first character whose second occurrence is encountered.
+
+```java
+import java.util.HashSet;
+import java.util.Set;
+
+public class Program10 {
+
+    public static void main(String[] args) {
+
+        Set<Character> seen = new HashSet<>();
+
+        for (char ch : "programming".toCharArray()) {
+
+            if (!seen.add(ch)) {
+
+                System.out.println(ch);
+
+                return;
+            }
+        }
+
+        System.out.println("No repeating character");
+    }
+}
+```
+
+Output: r
+
+---
+
+## Program 11: Check Anagram
+
+```java
+import java.util.Arrays;
+import java.util.Locale;
+
+public class Program11 {
+
+    public static void main(String[] args) {
+
+        char[] a = "Listen"
+                .toLowerCase(Locale.ROOT)
+                .toCharArray();
+
+        char[] b = "Silent"
+                .toLowerCase(Locale.ROOT)
+                .toCharArray();
+
+        Arrays.sort(a);
+
+        Arrays.sort(b);
+
+        System.out.println(Arrays.equals(a, b));
+    }
+}
+```
+
+Output: true
+
+Time: O(n log n + m log m).
+
+---
+
+## Program 12: Anagram Using Frequency Array
+
+Assumes lowercase English letters.
+
+```java
+public class Program12 {
+
+    static boolean isAnagram(String a, String b) {
+
+        if (a.length() != b.length()) {
+
+            return false;
+        }
+
+        int[] frequency = new int[26];
+
+        for (int i = 0; i < a.length(); i++) {
+
+            frequency[a.charAt(i) - 'a']++;
+
+            frequency[b.charAt(i) - 'a']--;
+        }
+
+        for (int count : frequency) {
+
+            if (count != 0) {
+
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(
+                isAnagram("listen", "silent")
+        );
+    }
+}
+```
+
+Output: true
+
+Time: O(n).
+
+Space: O(1) for fixed alphabet.
+
+---
+
+## Program 13: Count Uppercase, Lowercase, Digits and Symbols
+
+```java
+public class Program13 {
+
+    public static void main(String[] args) {
+
+        String text = "Java@123";
+
+        int upper = 0;
+
+        int lower = 0;
+
+        int digits = 0;
+
+        int symbols = 0;
+
+        for (char ch : text.toCharArray()) {
+
+            if (Character.isUpperCase(ch)) {
+
+                upper++;
+
+            } else if (Character.isLowerCase(ch)) {
+
+                lower++;
+
+            } else if (Character.isDigit(ch)) {
+
+                digits++;
+
+            } else {
+
+                symbols++;
+            }
+        }
+
+        System.out.println("Uppercase: " + upper);
+
+        System.out.println("Lowercase: " + lower);
+
+        System.out.println("Digits: " + digits);
+
+        System.out.println("Other characters: " + symbols);
+    }
+}
+```
+
+---
+
+## Program 14: Remove Whitespace
+
+```java
+public class Program14 {
+
+    public static void main(String[] args) {
+
+        String text = "Java Full Stack Developer";
+
+        System.out.println(
+                text.replaceAll("\\s+", "")
+        );
+    }
+}
+```
+
+Output: JavaFullStackDeveloper
+
+---
+
+## Program 15: Reverse Words in a Sentence
+
+```java
+public class Program15 {
+
+    public static void main(String[] args) {
+
+        String[] words =
+                "Java is powerful".split("\\s+");
+
+        StringBuilder result = new StringBuilder();
+
+        for (int i = words.length - 1; i >= 0; i--) {
+
+            if (result.length() > 0) {
+
+                result.append(" ");
+            }
+
+            result.append(words[i]);
+        }
+
+        System.out.println(result);
+    }
+}
+```
+
+Output: powerful is Java
+
+---
+
+## Program 16: Reverse Each Word
+
+```java
+public class Program16 {
+
+    public static void main(String[] args) {
+
+        String[] words = "Java Spring Boot".split(" ");
+
+        StringBuilder result = new StringBuilder();
+
+        for (String word : words) {
+
+            if (result.length() > 0) {
+
+                result.append(" ");
+            }
+
+            result.append(
+                    new StringBuilder(word).reverse()
+            );
+        }
+
+        System.out.println(result);
+    }
+}
+```
+
+Output: avaJ gnirpS tooB
+
+---
+
+## Program 17: Find Longest Word
+
+```java
+public class Program17 {
+
+    public static void main(String[] args) {
+
+        String longest = "";
+
+        for (String word :
+                "Java Spring Development".split("\\s+")) {
+
+            if (word.length() > longest.length()) {
+
+                longest = word;
+            }
+        }
+
+        System.out.println(longest);
+    }
+}
+```
+
+Output: Development
+
+---
+
+## Program 18: Count Substring Occurrences
+
+Counts non-overlapping occurrences.
+
+```java
+public class Program18 {
+
+    static int count(String text, String target) {
+
+        if (target.isEmpty()) {
+
+            throw new IllegalArgumentException(
+                    "Target cannot be empty"
+            );
+        }
+
+        int count = 0;
+
+        int index = 0;
+
+        while ((index = text.indexOf(target, index)) >= 0) {
+
+            count++;
+
+            index += target.length();
+        }
+
+        return count;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(
+                count("Java Java Spring Java", "Java")
+        );
+    }
+}
+```
+
+Output: 3
+
+---
+
+## Program 19: Check String Rotation
+
+```java
+public class Program19 {
+
+    public static void main(String[] args) {
+
+        String a = "ABCD";
+
+        String b = "CDAB";
+
+        boolean rotation = a.length() == b.length()
+                && (a + a).contains(b);
+
+        System.out.println(rotation);
+    }
+}
+```
+
+Output: true
+
+---
+
+## Program 20: String Compression
+
+Run-length encoding demonstration.
+
+```java
+public class Program20 {
+
+    static String compress(String text) {
+
+        if (text.isEmpty()) {
+
+            return "";
+        }
+
+        StringBuilder result = new StringBuilder();
+
+        int count = 1;
+
+        for (int i = 1; i < text.length(); i++) {
+
+            if (text.charAt(i) == text.charAt(i - 1)) {
+
+                count++;
+
+            } else {
+
+                result.append(text.charAt(i - 1))
+                        .append(count);
+
+                count = 1;
+            }
+        }
+
+        result.append(text.charAt(text.length() - 1))
+                .append(count);
+
+        return result.toString();
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(compress("aaabbcccc"));
+    }
+}
+```
+
+Output: a3b2c4
+
+Time: O(n).
+
+---
+
+## Program 21: Longest Substring Without Repetition
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class Program21 {
+
+    public static void main(String[] args) {
+
+        String text = "abcabcbb";
+
+        Map<Character, Integer> map = new HashMap<>();
+
+        int left = 0;
+
+        int best = 0;
+
+        for (int right = 0; right < text.length(); right++) {
+
+            char ch = text.charAt(right);
+
+            left = Math.max(
+                    left,
+                    map.getOrDefault(ch, -1) + 1
+            );
+
+            map.put(ch, right);
+
+            best = Math.max(best, right - left + 1);
+        }
+
+        System.out.println(best);
+    }
+}
+```
+
+Output: 3
+
+Expected time: O(n).
+
+---
+
+## Program 22: Longest Common Prefix
+
+```java
+public class Program22 {
+
+    static String prefix(String[] words) {
+
+        if (words.length == 0) {
+
+            return "";
+        }
+
+        int length = words[0].length();
+
+        for (int i = 1; i < words.length; i++) {
+
+            length = Math.min(length, words[i].length());
+
+            int j = 0;
+
+            while (j < length
+                    && words[0].charAt(j)
+                    == words[i].charAt(j)) {
+
+                j++;
+            }
+
+            length = j;
+        }
+
+        return words[0].substring(0, length);
+    }
+
+    public static void main(String[] args) {
+
+        String[] words = {"flower", "flow", "flight"};
+
+        System.out.println(prefix(words));
+    }
+}
+```
+
+Output: fl
+
+---
+
+## Program 23: Longest Palindromic Substring
+
+```java
+public class Program23 {
+
+    static int expand(String s, int left, int right) {
+
+        while (left >= 0
+                && right < s.length()
+                && s.charAt(left) == s.charAt(right)) {
+
+            left--;
+
+            right++;
+        }
+
+        return right - left - 1;
+    }
+
+    static String longestPalindrome(String s) {
+
+        if (s.isEmpty()) {
+
+            return "";
+        }
+
+        int start = 0;
+
+        int end = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+
+            int length = Math.max(
+                    expand(s, i, i),
+                    expand(s, i, i + 1)
+            );
+
+            if (length > end - start + 1) {
+
+                start = i - (length - 1) / 2;
+
+                end = i + length / 2;
+            }
+        }
+
+        return s.substring(start, end + 1);
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(
+                longestPalindrome("babad")
+        );
+    }
+}
+```
+
+Output: bab
+
+Time: O(n²).
+
+Auxiliary space: O(1), excluding result.
+
+---
+
+## Program 24: Valid Parentheses
+
+Assumes input contains only bracket characters.
+
+```java
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class Program24 {
+
+    static boolean valid(String text) {
+
+        Deque<Character> stack = new ArrayDeque<>();
+
+        for (char ch : text.toCharArray()) {
+
+            switch (ch) {
+
+                case '(' -> stack.push(')');
+
+                case '[' -> stack.push(']');
+
+                case '{' -> stack.push('}');
+
+                case ')', ']', '}' -> {
+
+                    if (stack.isEmpty()
+                            || stack.pop() != ch) {
+
+                        return false;
+                    }
+                }
+
+                default -> {
+
+                    return false;
+                }
+            }
+        }
+
+        return stack.isEmpty();
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(valid("{[()]}"));
+    }
+}
+```
+
+Output: true
+
+Time: O(n).
+
+Space: O(n).
+
+---
+
+## Program 25: Generate String Permutations
+
+```java
+public class Program25 {
+
+    static void permute(String remaining, String result) {
+
+        if (remaining.isEmpty()) {
+
+            System.out.println(result);
+
+            return;
+        }
+
+        for (int i = 0; i < remaining.length(); i++) {
+
+            char ch = remaining.charAt(i);
+
+            String next = remaining.substring(0, i)
+                    + remaining.substring(i + 1);
+
+            permute(next, result + ch);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        permute("ABC", "");
+    }
+}
+```
+
+Output:
+
+```text
+ABC
+ACB
+BAC
+BCA
+CAB
+CBA
+```
+
+There are n! positional permutations.
+
+Repeated input characters may produce duplicate results.
+
+---
+
+# ARRAY CODING PROGRAMS
+
+---
+
+## Program 26: Find Sum and Average
+
+```java
+public class Program26 {
+
+    public static void main(String[] args) {
+
+        int[] arr = {10, 20, 30, 40, 50};
+
+        long sum = 0;
+
+        for (int value : arr) {
+
+            sum += value;
+        }
+
+        double average = (double) sum / arr.length;
+
+        System.out.println("Sum: " + sum);
+
+        System.out.println("Average: " + average);
+    }
+}
+```
+
+Output:
+
+```text
+Sum: 150
+Average: 30.0
+```
+
+---
+
+## Program 27: Find Maximum and Minimum
+
+```java
+public class Program27 {
+
+    public static void main(String[] args) {
+
+        int[] arr = {50, 10, 80, 20};
+
+        int min = arr[0];
+
+        int max = arr[0];
+
+        for (int value : arr) {
+
+            min = Math.min(min, value);
+
+            max = Math.max(max, value);
+        }
+
+        System.out.println("Minimum: " + min);
+
+        System.out.println("Maximum: " + max);
+    }
+}
+```
+
+Output:
+
+```text
+Minimum: 10
+Maximum: 80
+```
+
+Time: O(n).
+
+---
+
+## Program 28: Second Largest Distinct Element
+
+```java
+public class Program28 {
+
+    public static void main(String[] args) {
+
+        int[] arr = {10, 50, 20, 50, 40};
+
+        Integer largest = null;
+
+        Integer second = null;
+
+        for (int value : arr) {
+
+            if (largest == null || value > largest) {
+
+                second = largest;
+
+                largest = value;
+
+            } else if (value < largest
+                    && (second == null || value > second)) {
+
+                second = value;
+            }
+        }
+
+        System.out.println(
+                second == null
+                        ? "No second largest"
+                        : second
+        );
+    }
+}
+```
+
+Output: 40
+
+Time: O(n).
+
+Space: O(1).
+
+---
+
+## Program 29: Second Smallest Distinct Element
+
+```java
+public class Program29 {
+
+    public static void main(String[] args) {
+
+        int[] arr = {10, 5, 20, 5, 8};
+
+        Integer smallest = null;
+
+        Integer second = null;
+
+        for (int value : arr) {
+
+            if (smallest == null || value < smallest) {
+
+                second = smallest;
+
+                smallest = value;
+
+            } else if (value > smallest
+                    && (second == null || value < second)) {
+
+                second = value;
+            }
+        }
+
+        System.out.println(
+                second == null
+                        ? "No second smallest"
+                        : second
+        );
+    }
+}
+```
+
+Output: 8
+
+---
+
+## Program 30: Reverse Array
+
+```java
+import java.util.Arrays;
+
+public class Program30 {
+
+    public static void main(String[] args) {
+
+        int[] arr = {1, 2, 3, 4, 5};
+
+        int left = 0;
+
+        int right = arr.length - 1;
+
+        while (left < right) {
+
+            int temp = arr[left];
+
+            arr[left++] = arr[right];
+
+            arr[right--] = temp;
+        }
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+Output: [5, 4, 3, 2, 1]
+
+Time: O(n).
+
+Space: O(1).
+
+---
+
+## Program 31: Check Whether Array Is Sorted
+
+```java
+public class Program31 {
+
+    static boolean isSorted(int[] arr) {
+
+        for (int i = 1; i < arr.length; i++) {
+
+            if (arr[i] < arr[i - 1]) {
+
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(
+                isSorted(new int[]{1, 2, 3, 4})
+        );
+    }
+}
+```
+
+Output: true
+
+---
+
+## Program 32: Find Duplicate Elements
+
+```java
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+public class Program32 {
+
+    public static void main(String[] args) {
+
+        int[] arr = {1, 2, 3, 2, 4, 1, 2};
+
+        Set<Integer> seen = new HashSet<>();
+
+        Set<Integer> duplicates = new LinkedHashSet<>();
+
+        for (int value : arr) {
+
+            if (!seen.add(value)) {
+
+                duplicates.add(value);
+            }
+        }
+
+        System.out.println(duplicates);
+    }
+}
+```
+
+Output: [2, 1]
+
+---
+
+## Program 33: Remove Duplicates From Sorted Array
+
+```java
+import java.util.Arrays;
+
+public class Program33 {
+
+    static int removeDuplicates(int[] arr) {
+
+        if (arr.length == 0) {
+
+            return 0;
+        }
+
+        int write = 1;
+
+        for (int read = 1; read < arr.length; read++) {
+
+            if (arr[read] != arr[write - 1]) {
+
+                arr[write++] = arr[read];
+            }
+        }
+
+        return write;
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {1, 1, 2, 2, 3};
+
+        int length = removeDuplicates(arr);
+
+        System.out.println(
+                Arrays.toString(Arrays.copyOf(arr, length))
+        );
+    }
+}
+```
+
+Output: [1, 2, 3]
+
+Time: O(n).
+
+Algorithm auxiliary space: O(1).
+
+---
+
+## Program 34: Find Missing Number
+
+Assumes distinct numbers from 1 to n with exactly one missing.
+
+```java
+public class Program34 {
+
+    public static void main(String[] args) {
+
+        int[] arr = {1, 2, 4, 5};
+
+        long n = arr.length + 1L;
+
+        long expected = n * (n + 1) / 2;
+
+        long actual = 0;
+
+        for (int value : arr) {
+
+            actual += value;
+        }
+
+        System.out.println(expected - actual);
+    }
+}
+```
+
+Output: 3
+
+---
+
+## Program 35: Move Zeros to End
+
+```java
+import java.util.Arrays;
+
+public class Program35 {
+
+    public static void main(String[] args) {
+
+        int[] arr = {0, 1, 0, 3, 12};
+
+        int write = 0;
+
+        for (int value : arr) {
+
+            if (value != 0) {
+
+                arr[write++] = value;
+            }
+        }
+
+        while (write < arr.length) {
+
+            arr[write++] = 0;
+        }
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+Output: [1, 3, 12, 0, 0]
+
+Time: O(n).
+
+Space: O(1).
+
+---
+
+## Program 36: Rotate Array Left by One
+
+```java
+import java.util.Arrays;
+
+public class Program36 {
+
+    public static void main(String[] args) {
+
+        int[] arr = {1, 2, 3, 4, 5};
+
+        if (arr.length > 0) {
+
+            int first = arr[0];
+
+            for (int i = 1; i < arr.length; i++) {
+
+                arr[i - 1] = arr[i];
+            }
+
+            arr[arr.length - 1] = first;
+        }
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+Output: [2, 3, 4, 5, 1]
+
+---
+
+## Program 37: Rotate Array Right by K Positions
+
+```java
+import java.util.Arrays;
+
+public class Program37 {
+
+    static void reverse(int[] arr, int left, int right) {
+
+        while (left < right) {
+
+            int temp = arr[left];
+
+            arr[left++] = arr[right];
+
+            arr[right--] = temp;
+        }
+    }
+
+    static void rotate(int[] arr, int k) {
+
+        if (arr.length == 0) {
+
+            return;
+        }
+
+        k = Math.floorMod(k, arr.length);
+
+        reverse(arr, 0, arr.length - 1);
+
+        reverse(arr, 0, k - 1);
+
+        reverse(arr, k, arr.length - 1);
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {1, 2, 3, 4, 5};
+
+        rotate(arr, 2);
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+Output: [4, 5, 1, 2, 3]
+
+Time: O(n).
+
+Space: O(1).
+
+---
+
+## Program 38: Merge Two Sorted Arrays
+
+```java
+import java.util.Arrays;
+
+public class Program38 {
+
+    public static void main(String[] args) {
+
+        int[] a = {1, 3, 5};
+
+        int[] b = {2, 4, 6};
+
+        int[] result = new int[a.length + b.length];
+
+        int i = 0;
+
+        int j = 0;
+
+        int k = 0;
+
+        while (i < a.length && j < b.length) {
+
+            result[k++] = a[i] <= b[j]
+                    ? a[i++]
+                    : b[j++];
+        }
+
+        while (i < a.length) {
+
+            result[k++] = a[i++];
+        }
+
+        while (j < b.length) {
+
+            result[k++] = b[j++];
+        }
+
+        System.out.println(Arrays.toString(result));
+    }
+}
+```
+
+Output: [1, 2, 3, 4, 5, 6]
+
+Time: O(n+m).
+
+---
+
+## Program 39: Intersection of Two Arrays
+
+Returns unique common elements.
+
+```java
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+public class Program39 {
+
+    public static void main(String[] args) {
+
+        int[] a = {1, 2, 3, 4};
+
+        int[] b = {3, 4, 5, 6};
+
+        Set<Integer> first = new HashSet<>();
+
+        Set<Integer> result = new LinkedHashSet<>();
+
+        for (int value : a) {
+
+            first.add(value);
+        }
+
+        for (int value : b) {
+
+            if (first.contains(value)) {
+
+                result.add(value);
+            }
+        }
+
+        System.out.println(result);
+    }
+}
+```
+
+Output: [3, 4]
+
+---
+
+## Program 40: Union of Two Arrays
+
+```java
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+public class Program40 {
+
+    public static void main(String[] args) {
+
+        int[] a = {1, 2, 3};
+
+        int[] b = {3, 4, 5};
+
+        Set<Integer> result = new LinkedHashSet<>();
+
+        for (int value : a) {
+
+            result.add(value);
+        }
+
+        for (int value : b) {
+
+            result.add(value);
+        }
+
+        System.out.println(result);
+    }
+}
+```
+
+Output: [1, 2, 3, 4, 5]
+
+---
+
+## Program 41: Two Sum Using HashMap
+
+```java
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+
+public class Program41 {
+
+    static int[] twoSum(int[] arr, int target) {
+
+        Map<Long, Integer> map = new HashMap<>();
+
+        for (int i = 0; i < arr.length; i++) {
+
+            long required = (long) target - arr[i];
+
+            if (map.containsKey(required)) {
+
+                return new int[]{map.get(required), i};
+            }
+
+            map.put((long) arr[i], i);
+        }
+
+        return new int[]{-1, -1};
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {2, 7, 11, 15};
+
+        System.out.println(
+                Arrays.toString(twoSum(arr, 9))
+        );
+    }
+}
+```
+
+Output: [0, 1]
+
+Expected time: O(n).
+
+Space: O(n).
+
+---
+
+## Program 42: Maximum Subarray Sum
+
+```java
+public class Program42 {
+
+    public static void main(String[] args) {
+
+        int[] arr = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+
+        long current = arr[0];
+
+        long max = arr[0];
+
+        for (int i = 1; i < arr.length; i++) {
+
+            current = Math.max(
+                    arr[i],
+                    current + arr[i]
+            );
+
+            max = Math.max(max, current);
+        }
+
+        System.out.println(max);
+    }
+}
+```
+
+Output: 6
+
+---
+
+## Program 43: Maximum Sum of Subarray of Size K
+
+```java
+public class Program43 {
+
+    public static void main(String[] args) {
+
+        int[] arr = {2, 1, 5, 1, 3, 2};
+
+        int k = 3;
+
+        if (k <= 0 || k > arr.length) {
+
+            throw new IllegalArgumentException();
+        }
+
+        long sum = 0;
+
+        for (int i = 0; i < k; i++) {
+
+            sum += arr[i];
+        }
+
+        long max = sum;
+
+        for (int i = k; i < arr.length; i++) {
+
+            sum += (long) arr[i] - arr[i - k];
+
+            max = Math.max(max, sum);
+        }
+
+        System.out.println(max);
+    }
+}
+```
+
+Output: 9
+
+---
+
+## Program 44: Majority Element
+
+Boyer-Moore voting algorithm with verification.
+
+```java
+public class Program44 {
+
+    public static void main(String[] args) {
+
+        int[] arr = {2, 2, 1, 1, 2, 2, 2};
+
+        int candidate = 0;
+
+        int count = 0;
+
+        for (int value : arr) {
+
+            if (count == 0) {
+
+                candidate = value;
+            }
+
+            count += value == candidate ? 1 : -1;
+        }
+
+        count = 0;
+
+        for (int value : arr) {
+
+            if (value == candidate) {
+
+                count++;
+            }
+        }
+
+        if (count > arr.length / 2) {
+
+            System.out.println(candidate);
+
+        } else {
+
+            System.out.println("No majority element");
+        }
+    }
+}
+```
+
+Output: 2
+
+Time: O(n).
+
+Space: O(1).
+
+---
+
+## Program 45: Find Single Non-Repeating Number
+
+Assumes every other number appears exactly twice.
+
+```java
+public class Program45 {
+
+    public static void main(String[] args) {
+
+        int[] arr = {4, 1, 2, 1, 2};
+
+        int result = 0;
+
+        for (int value : arr) {
+
+            result ^= value;
+        }
+
+        System.out.println(result);
+    }
+}
+```
+
+Output: 4
+
+XOR properties:
+
+```text
+a XOR a = 0
+
+a XOR 0 = a
+```
+
+Time: O(n).
+
+Space: O(1).
+
+---
+
+## Program 46: Sort Array of 0s, 1s and 2s
+
+Dutch National Flag algorithm.
+
+```java
+import java.util.Arrays;
+
+public class Program46 {
+
+    static void swap(int[] arr, int a, int b) {
+
+        int temp = arr[a];
+
+        arr[a] = arr[b];
+
+        arr[b] = temp;
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {2, 0, 2, 1, 1, 0};
+
+        int low = 0;
+
+        int mid = 0;
+
+        int high = arr.length - 1;
+
+        while (mid <= high) {
+
+            switch (arr[mid]) {
+
+                case 0 -> swap(arr, low++, mid++);
+
+                case 1 -> mid++;
+
+                case 2 -> swap(arr, mid, high--);
+
+                default -> throw new IllegalArgumentException();
+            }
+        }
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+Output: [0, 0, 1, 1, 2, 2]
+
+Time: O(n).
+
+Space: O(1).
+
+---
+
+## Program 47: Matrix Addition
+
+```java
+import java.util.Arrays;
+
+public class Program47 {
+
+    public static void main(String[] args) {
+
+        int[][] a = {{1, 2}, {3, 4}};
+
+        int[][] b = {{5, 6}, {7, 8}};
+
+        int[][] result = new int[2][2];
+
+        for (int i = 0; i < 2; i++) {
+
+            for (int j = 0; j < 2; j++) {
+
+                result[i][j] = a[i][j] + b[i][j];
+            }
+        }
+
+        System.out.println(Arrays.deepToString(result));
+    }
+}
+```
+
+Output: [[6, 8], [10, 12]]
+
+Time: O(rows × columns).
+
+---
+
+## Program 48: Matrix Multiplication
+
+```java
+import java.util.Arrays;
+
+public class Program48 {
+
+    public static void main(String[] args) {
+
+        int[][] a = {{1, 2}, {3, 4}};
+
+        int[][] b = {{5, 6}, {7, 8}};
+
+        int[][] result = new int[2][2];
+
+        for (int i = 0; i < 2; i++) {
+
+            for (int j = 0; j < 2; j++) {
+
+                for (int k = 0; k < 2; k++) {
+
+                    result[i][j] += a[i][k] * b[k][j];
+                }
+            }
+        }
+
+        System.out.println(Arrays.deepToString(result));
+    }
+}
+```
+
+Output: [[19, 22], [43, 50]]
+
+General time: O(r × k × c).
+
+---
+
+## Program 49: Transpose Matrix
+
+```java
+import java.util.Arrays;
+
+public class Program49 {
+
+    public static void main(String[] args) {
+
+        int[][] matrix = {
+
+                {1, 2, 3},
+
+                {4, 5, 6}
+        };
+
+        int rows = matrix.length;
+
+        int columns = matrix[0].length;
+
+        int[][] transpose = new int[columns][rows];
+
+        for (int i = 0; i < rows; i++) {
+
+            for (int j = 0; j < columns; j++) {
+
+                transpose[j][i] = matrix[i][j];
+            }
+        }
+
+        System.out.println(
+                Arrays.deepToString(transpose)
+        );
+    }
+}
+```
+
+Output: [[1, 4], [2, 5], [3, 6]]
+
+---
+
+## Program 50: Best Time to Buy and Sell Stock
+
+Find the maximum profit from one buy followed by one sell.
+
+```java
+public class Program50 {
+
+    static long maxProfit(int[] prices) {
+
+        if (prices.length == 0) {
+
+            return 0;
+        }
+
+        int minPrice = prices[0];
+
+        long profit = 0;
+
+        for (int price : prices) {
+
+            minPrice = Math.min(minPrice, price);
+
+            profit = Math.max(
+                    profit,
+                    (long) price - minPrice
+            );
+        }
+
+        return profit;
+    }
+
+    public static void main(String[] args) {
+
+        int[] prices = {7, 1, 5, 3, 6, 4};
+
+        System.out.println(maxProfit(prices));
+    }
+}
+```
+
+Output: 5
+
+Time: O(n).
+
+Space: O(1).
+
+---
+
+# PART 6: SPRING BOOT PROJECT APPLICATIONS
+
+---
+
+# 39. Medi-Connect Project Examples
+
+## Application of Strings
+
+- Patient name validation.
+- Doctor specialization.
+- Email addresses.
+- Mobile numbers.
+- JWT token processing.
+- WhatsApp notification messages.
+- Appointment confirmation messages.
+- Search functionality.
+
+## Patient Registration DTO
+
+```java
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+
+public record PatientRegistrationRequest(
+
+        @NotBlank
+        String name,
+
+        @NotBlank
+        @Email
+        String email,
+
+        @NotBlank
+        @Pattern(regexp = "[6-9][0-9]{9}")
+        String mobileNumber
+
+) {
+
+}
+```
+
+## Name Normalization
+
+```java
+public String normalizeName(String name) {
+
+    if (name == null || name.isBlank()) {
+
+        throw new IllegalArgumentException(
+                "Name is required"
+        );
+    }
+
+    return name.strip().replaceAll("\\s+", " ");
+}
+```
+
+## Appointment Notification Formatting
+
+```java
+public String createMessage(
+        String patientName,
+        String doctorName,
+        String appointmentDate) {
+
+    return """
+            Hello %s,
+
+            Your appointment has been confirmed.
+
+            Doctor: %s
+
+            Date: %s
+
+            Thank you for using Medi-Connect.
+            """.formatted(
+                    patientName,
+                    doctorName,
+                    appointmentDate
+            );
+}
+```
+
+This method constructs notification text only.
+
+Actual WhatsApp delivery requires a configured provider, appropriate templates and delivery-status handling.
+
+## Search Normalization
+
+```java
+public String normalizeSearch(String search) {
+
+    return search == null
+            ? ""
+            : search.strip()
+                    .toLowerCase(java.util.Locale.ROOT);
+}
+```
+
+For large database-backed datasets, use appropriate database queries and indexes rather than loading all records into arrays.
+
+---
+
+# 40. PeopleDesk Employee Management System
+
+## Applications
+
+- Employee name validation.
+- Department filtering.
+- Email validation.
+- Employee search.
+- Salary calculations.
+- CSV report generation.
+- Employee DTO processing.
+
+## Employee Response DTO
+
+```java
+import java.math.BigDecimal;
+
+public record EmployeeResponse(
+
+        Long id,
+
+        String name,
+
+        String department,
+
+        BigDecimal salary
+
+) {
+
+}
+```
+
+## Search Repository
+
+```java
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface EmployeeRepository
+        extends JpaRepository<Employee, Long> {
+
+    List<Employee> findByNameContainingIgnoreCase(
+            String name
+    );
+}
+```
+
+## Search Service
+
+```java
+public List<Employee> searchEmployees(String keyword) {
+
+    if (keyword == null || keyword.isBlank()) {
+
+        throw new IllegalArgumentException(
+                "Search keyword is required"
+        );
+    }
+
+    return repository.findByNameContainingIgnoreCase(
+            keyword.strip()
+    );
+}
+```
+
+## Employee Salary Statistics
+
+```java
+import java.math.BigDecimal;
+import java.util.Arrays;
+
+BigDecimal[] salaries = {
+
+        new BigDecimal("25000.00"),
+
+        new BigDecimal("30000.00"),
+
+        new BigDecimal("40000.00")
+};
+
+BigDecimal total = Arrays.stream(salaries)
+        .reduce(BigDecimal.ZERO, BigDecimal::add);
+```
+
+Use BigDecimal rather than double for production monetary calculations.
+
+## Report Generation Using StringBuilder
+
+```java
+StringBuilder report = new StringBuilder();
+
+report.append("Employee Report\n");
+
+report.append("================\n");
+
+for (EmployeeResponse employee : employees) {
+
+    report.append(employee.id())
+            .append(" | ")
+            .append(employee.name())
+            .append(" | ")
+            .append(employee.department())
+            .append("\n");
+}
+
+String result = report.toString();
+```
+
+---
+
+# 41. Event Ticket Booking System
+
+## Applications
+
+- Event name search.
+- Booking reference generation.
+- Seat identifiers.
+- Ticket categories.
+- Booking confirmation messages.
+- Seat availability representations.
+
+## Seat Identifier Array
+
+```java
+String[] seats = {
+
+        "A1",
+
+        "A2",
+
+        "A3",
+
+        "A4"
+};
+```
+
+## Seat Availability Demonstration
+
+```java
+boolean[] booked = new boolean[10];
+
+booked[2] = true;
+
+booked[5] = true;
+
+for (int i = 0; i < booked.length; i++) {
+
+    if (!booked[i]) {
+
+        System.out.println(
+                "Available seat: " + (i + 1)
+        );
+    }
+}
+```
+
+This is an educational in-memory representation.
+
+Production booking systems require persistent seat records, transactions and concurrency protection to prevent double booking.
+
+## Booking Reference
+
+```java
+import java.util.UUID;
+
+String reference = "BOOK-" + UUID.randomUUID();
+```
+
+## Booking Confirmation Message
+
+```java
+String message = """
+        Booking confirmed!
+
+        Booking ID: %s
+
+        Event: %s
+
+        Tickets: %d
+        """.formatted(
+                reference,
+                "Java Conference",
+                2
+        );
+```
+
+## Interview Explanation
+
+In my Java full-stack projects, Strings are used to represent user information, API data, validation inputs, search keywords and notification messages.
+
+I use String methods such as equals(), strip(), isBlank(), contains() and formatting methods for text processing.
+
+StringBuilder is useful for constructing larger reports or dynamic text.
+
+Arrays are useful for fixed-size data, temporary processing, algorithm implementation and primitive values.
+
+For dynamic application data, I generally use Collections and database-backed persistence.
+
+---
+
+# PART 7: 100 INTERVIEW QUESTIONS AND ANSWERS
+
+---
+
+# Basic String Questions (1-20)
+
+## Q1. What is String in Java?
+
+String is an immutable reference type representing a sequence of characters. It belongs to the java.lang package.
+
+## Q2. Is String a primitive data type?
+
+No. String is a class and therefore a reference type.
+
+## Q3. Why is String immutable?
+
+Immutability supports safe sharing, predictable behavior, String interning, stable hashing and thread-safe access to its contents.
+
+## Q4. Why is String declared final?
+
+Declaring String final prevents subclasses from changing its expected behavior or violating its immutability guarantees.
+
+## Q5. How can you create a String?
+
+Using literals, constructors, character arrays, byte arrays, StringBuilder, StringBuffer and factory methods such as valueOf().
+
+## Q6. What is the String Constant Pool?
+
+It is a JVM-managed mechanism that maintains canonical interned String objects for equal String values.
+
+## Q7. Where is the String pool stored?
+
+In modern HotSpot JVMs, interned String objects are stored in the heap. The pool itself is a JVM-managed lookup mechanism.
+
+## Q8. What is the difference between a literal and new String()?
+
+A literal refers to an interned String. A new String() expression creates a distinct String object.
+
+## Q9. What does intern() do?
+
+It returns the canonical interned String corresponding to the current String's content.
+
+## Q10. What is the difference between == and equals()?
+
+For Strings, == compares reference identity, while equals() compares character content.
+
+## Q11. What is the difference between null and an empty String?
+
+null means no object is referenced. An empty String is a valid String object with length zero.
+
+## Q12. What is a blank String?
+
+A blank String is empty or contains only whitespace according to isBlank().
+
+## Q13. What is the difference between isEmpty() and isBlank()?
+
+isEmpty() checks whether length is zero. isBlank() also accepts Strings containing only recognized whitespace.
+
+## Q14. Can String contain numbers?
+
+Yes. String can represent digits and other characters, but numeric calculations require appropriate conversion.
+
+## Q15. Can String contain Unicode?
+
+Yes. Java Strings represent Unicode text using UTF-16 code-unit semantics.
+
+## Q16. What is the return type of length()?
+
+int.
+
+## Q17. Does length() always return the number of visible characters?
+
+No. It returns UTF-16 code units. A Unicode code point or visible grapheme may require multiple code units.
+
+## Q18. Can we modify a String?
+
+No. Operations produce results without modifying the original String's character sequence.
+
+## Q19. What happens when we concatenate Strings?
+
+A concatenation result is produced. Compile-time constant expressions may be folded and interned.
+
+## Q20. Is String thread-safe?
+
+Its immutable contents can safely be shared between threads. Reassigning a shared variable still requires appropriate concurrency handling.
+
+---
+
+# String Internal Working Questions (21-35)
+
+## Q21. How was String commonly stored internally in Java 8?
+
+Using a private char array in OpenJDK.
+
+## Q22. What are Compact Strings?
+
+A Java 9 optimization that commonly stores String contents in a byte array with a representation indicator.
+
+## Q23. What is the advantage of Compact Strings?
+
+They reduce memory consumption for text representable using Latin-1.
+
+## Q24. What is LATIN1 representation?
+
+An internal representation that can store characters within the Latin-1 range using one byte per code unit.
+
+## Q25. What is UTF-16?
+
+A Unicode encoding form that represents code points using one or two 16-bit code units.
+
+## Q26. How is String hashCode() calculated?
+
+By repeatedly multiplying the accumulated hash by 31 and adding the next UTF-16 code unit using int arithmetic.
+
+## Q27. Why is String a good HashMap key?
+
+Its immutable content, logical equality and stable hash code make it suitable for hash-based lookup.
+
+## Q28. Can different Strings have the same hash code?
+
+Yes. Hash collisions are possible.
+
+For example, "FB" and "Ea" have equal String hash codes.
+
+## Q29. Does equal hashCode mean equal Strings?
+
+No. Equal Strings must have equal hash codes, but equal hash codes do not guarantee equal Strings.
+
+## Q30. What is compile-time String concatenation?
+
+Concatenation of compile-time constant expressions that the compiler can evaluate before execution.
+
+## Q31. What is runtime String concatenation?
+
+Concatenation involving values that are determined during execution.
+
+## Q32. How does modern Java implement String concatenation?
+
+Modern javac commonly uses invokedynamic and StringConcatFactory for nonconstant concatenation.
+
+## Q33. Are all String objects automatically interned?
+
+No. String literals and constant String expressions are interned, while ordinary dynamically created Strings are not necessarily interned.
+
+## Q34. Can String objects be garbage collected?
+
+Yes. Unreachable String objects can be reclaimed according to JVM garbage-collection behavior.
+
+## Q35. Is substring() always O(1)?
+
+No. Modern Java implementations generally copy the selected content, making a proper substring O(k), where k is its length.
+
+---
+
+# String Methods Questions (36-50)
+
+## Q36. What does charAt() do?
+
+It returns the UTF-16 code unit at a specified index.
+
+## Q37. What does substring() do?
+
+It returns a String containing a selected portion of the original String.
+
+## Q38. Is the substring ending index inclusive?
+
+No. The beginning index is inclusive and the ending index is exclusive.
+
+## Q39. What does compareTo() return?
+
+A negative integer, zero or a positive integer based on lexicographic ordering.
+
+## Q40. What is the difference between equals() and equalsIgnoreCase()?
+
+equals() performs case-sensitive equality. equalsIgnoreCase() performs case-insensitive equality according to Java's comparison rules.
+
+## Q41. What is the difference between trim() and strip()?
+
+trim() removes characters with values at most U+0020 from the ends. strip() uses Character.isWhitespace().
+
+## Q42. What is the difference between replace() and replaceAll()?
+
+replace() performs literal replacement. replaceAll() uses regular-expression matching.
+
+## Q43. What does replaceFirst() do?
+
+It replaces the first substring matching a regular expression.
+
+## Q44. What does split() do?
+
+It divides a String into an array using a regular-expression delimiter.
+
+## Q45. Why does split(".") not split only on periods?
+
+A period is a regex metacharacter. Use split("\\.") or Pattern.quote(".").
+
+## Q46. What does contains() do?
+
+It checks whether the specified character sequence occurs within the String.
+
+## Q47. What does indexOf() return if a match is absent?
+
+-1.
+
+## Q48. What does String.valueOf() do?
+
+It converts supported values into String representations.
+
+## Q49. What is the difference between toCharArray() and getBytes()?
+
+toCharArray() returns UTF-16 code units. getBytes() encodes the String into bytes using a character encoding.
+
+## Q50. What are text blocks?
+
+Text blocks are multiline String literals introduced as a standard feature in Java 15.
+
+---
+
+# StringBuilder and StringBuffer Questions (51-65)
+
+## Q51. What is StringBuilder?
+
+StringBuilder is a mutable character sequence designed for efficient text construction and modification.
+
+## Q52. What is StringBuffer?
+
+StringBuffer is a mutable character sequence that provides synchronized operations.
+
+## Q53. What is the difference between String and StringBuilder?
+
+String is immutable. StringBuilder is mutable and can modify its existing character sequence.
+
+## Q54. What is the difference between StringBuilder and StringBuffer?
+
+StringBuilder does not provide synchronization. StringBuffer provides synchronized operations.
+
+## Q55. Which is generally faster, StringBuilder or StringBuffer?
+
+StringBuilder is generally preferred for local text construction because synchronization is unnecessary. Actual performance depends on workload and JVM optimizations.
+
+## Q56. What is the default capacity of StringBuilder?
+
+16 characters.
+
+## Q57. What is the default capacity of StringBuffer?
+
+16 characters.
+
+## Q58. What is the difference between length() and capacity()?
+
+length() returns the current number of characters. capacity() returns the available character capacity before further growth is required.
+
+## Q59. How does StringBuilder increase its capacity?
+
+A commonly used growth rule is old capacity multiplied by two plus two, adjusted for required size and implementation limits.
+
+## Q60. What does append() do?
+
+It adds content at the end of a mutable character sequence.
+
+## Q61. What does insert() do?
+
+It inserts content at a specified position.
+
+## Q62. What does reverse() do?
+
+It reverses the character sequence, with handling for valid surrogate pairs as specified by the API.
+
+## Q63. Does StringBuilder override equals() for content comparison?
+
+No. StringBuilder uses identity-based equals() inherited from Object.
+
+## Q64. How can two StringBuilder contents be compared?
+
+Convert them to Strings and use equals(), use String.contentEquals(), or use compareTo() when lexicographic comparison is appropriate.
+
+## Q65. When should StringBuilder be used?
+
+When constructing or modifying text repeatedly, particularly inside loops and local methods.
+
+---
+
+# Arrays Interview Questions (66-85)
+
+## Q66. What is an array?
+
+An array is a fixed-length object containing elements of the same declared component type.
+
+## Q67. Is an array an object in Java?
+
+Yes. Arrays are objects and inherit Object methods.
+
+## Q68. Where are arrays stored?
+
+Arrays are conceptually allocated in the heap, subject to JVM optimization.
+
+## Q69. Can an array store primitive values?
+
+Yes. Java supports arrays such as int[], double[] and boolean[].
+
+## Q70. Can an array store objects?
+
+Reference arrays store references to compatible objects.
+
+## Q71. Can array length change after creation?
+
+No. A new array must be created to obtain a different length.
+
+## Q72. What is the default value of an int array element?
+
+0.
+
+## Q73. What is the default value of a boolean array element?
+
+false.
+
+## Q74. What is the default value of an object array element?
+
+null.
+
+## Q75. Can we create a zero-length array?
+
+Yes.
+
+Example:
+
+int[] arr = new int[0];
+
+## Q76. What happens when we access an invalid array index?
+
+ArrayIndexOutOfBoundsException is thrown.
+
+## Q77. What happens when we create an array with negative length?
+
+NegativeArraySizeException is thrown.
+
+## Q78. What is a multidimensional array?
+
+An array whose component type is another array type.
+
+## Q79. What is a jagged array?
+
+An array of arrays with potentially different inner array lengths.
+
+## Q80. What is array covariance?
+
+A reference array of a subtype can be assigned to an array reference of a compatible supertype.
+
+## Q81. What is ArrayStoreException?
+
+It occurs when an incompatible reference is stored into an array based on the array's actual runtime component type.
+
+## Q82. What is the difference between array and ArrayList?
+
+An array has fixed length and can directly store primitives. ArrayList is resizable and uses reference-type elements.
+
+## Q83. What is the difference between length, length() and size()?
+
+Arrays use length. Strings use length(). Collections generally use size().
+
+## Q84. Does assigning one array to another copy its contents?
+
+No. Reference assignment makes both variables refer to the same array.
+
+## Q85. Does clone() perform a deep copy of multidimensional arrays?
+
+No. It copies the outer array while sharing inner array references.
+
+---
+
+# Arrays Utility and Algorithms Questions (86-100)
+
+## Q86. What is the Arrays class?
+
+java.util.Arrays is a utility class providing static methods for common array operations.
+
+## Q87. What is the difference between Arrays.equals() and deepEquals()?
+
+equals() compares corresponding elements at one level. deepEquals() recursively compares nested arrays.
+
+## Q88. What is the difference between Arrays.toString() and deepToString()?
+
+toString() displays one-dimensional array contents. deepToString() recursively represents nested arrays.
+
+## Q89. What is the difference between Arrays.copyOf() and System.arraycopy()?
+
+copyOf() creates a new array. System.arraycopy() copies elements into an existing destination array.
+
+## Q90. What is Arrays.asList()?
+
+It returns a fixed-size List backed by the supplied reference array.
+
+## Q91. Why does Arrays.asList(intArray) return a List with one element?
+
+Because int[] is treated as one reference element rather than a sequence of Integer objects.
+
+## Q92. What is linear search?
+
+A sequential search that examines elements until the target is found or all elements are checked.
+
+Worst-case time: O(n).
+
+## Q93. What is binary search?
+
+A search algorithm that repeatedly halves a sorted search range.
+
+Worst-case time: O(log n).
+
+## Q94. Can binary search be used on an unsorted array?
+
+Not reliably. Standard binary search requires data sorted according to the search ordering.
+
+## Q95. What is stable sorting?
+
+Sorting that preserves the relative order of elements with equal sorting keys.
+
+## Q96. What is the difference between merge sort and quick sort?
+
+Merge sort divides and merges sorted portions, typically using O(n) auxiliary space. Quick sort partitions around a pivot and can have O(n²) worst-case time.
+
+## Q97. What is the two pointer technique?
+
+An algorithmic technique using two indexes to process a sequence efficiently.
+
+## Q98. What is sliding window?
+
+A technique that maintains and updates a contiguous range instead of recalculating overlapping ranges.
+
+## Q99. What is Kadane's algorithm?
+
+A linear-time algorithm for finding the maximum sum of a nonempty contiguous subarray.
+
+## Q100. How have you used Strings and Arrays in your projects?
+
+In Java full-stack applications, I use Strings for user input, search, validation, JSON data, authentication-related values and notification messages.
+
+I use StringBuilder for repeated text construction.
+
+Arrays are useful for fixed-size data and algorithmic processing.
+
+In Medi-Connect, Strings can be used to construct appointment notifications and validate patient information.
+
+In PeopleDesk, Strings support employee searching and report generation.
+
+For dynamic business data, I use Collections and database-backed persistence rather than relying on fixed-size arrays.
+
+---
+
+# PART 8: TRICKY OUTPUT-BASED INTERVIEW QUESTIONS
+
+---
+
+## Question 1
+
+```java
+String a = "Java";
+
+String b = "Java";
+
+System.out.println(a == b);
+```
+
+Output: true
+
+Explanation: Both literals refer to the canonical interned String.
+
+---
+
+## Question 2
+
+```java
+String a = new String("Java");
+
+String b = new String("Java");
+
+System.out.println(a == b);
+
+System.out.println(a.equals(b));
+```
+
+Output:
+
+```text
+false
+true
+```
+
+---
+
+## Question 3
+
+```java
+String text = "Java";
+
+text.concat(" Developer");
+
+System.out.println(text);
+```
+
+Output: Java
+
+Explanation: String is immutable.
+
+---
+
+## Question 4
+
+```java
+String a = "Java";
+
+String b = "Ja" + "va";
+
+System.out.println(a == b);
+```
+
+Output: true
+
+Explanation: Constant concatenation is evaluated at compile time.
+
+---
+
+## Question 5
+
+```java
+String a = "Ja";
+
+String b = "va";
+
+System.out.println((a + b) == "Java");
+```
+
+Output: false
+
+Explanation: Runtime concatenation produces a distinct String.
+
+---
+
+## Question 6
+
+```java
+String a = new String("Java");
+
+System.out.println(a.intern() == "Java");
+```
+
+Output: true
+
+---
+
+## Question 7
+
+```java
+StringBuilder a = new StringBuilder("Java");
+
+StringBuilder b = new StringBuilder("Java");
+
+System.out.println(a.equals(b));
+```
+
+Output: false
+
+Explanation: StringBuilder uses identity equality.
+
+---
+
+## Question 8
+
+```java
+StringBuilder builder = new StringBuilder();
+
+System.out.println(builder.capacity());
+
+builder.append("12345678901234567");
+
+System.out.println(builder.capacity());
+```
+
+Typical OpenJDK output:
+
+```text
+16
+34
+```
+
+---
+
+## Question 9
+
+```java
+String text = "Java";
+
+System.out.println(text.substring(1, 3));
+```
+
+Output: av
+
+---
+
+## Question 10
+
+```java
+System.out.println("".isEmpty());
+
+System.out.println(" ".isBlank());
+```
+
+Output:
+
+```text
+true
+true
+```
+
+---
+
+## Question 11
+
+```java
+int[] a = {1, 2, 3};
+
+int[] b = a;
+
+b[0] = 100;
+
+System.out.println(a[0]);
+```
+
+Output: 100
+
+---
+
+## Question 12
+
+```java
+int[] a = {1, 2, 3};
+
+int[] b = a.clone();
+
+b[0] = 100;
+
+System.out.println(a[0]);
+```
+
+Output: 1
+
+---
+
+## Question 13
+
+```java
+int[] a = {1, 2};
+
+int[] b = {1, 2};
+
+System.out.println(a.equals(b));
+
+System.out.println(java.util.Arrays.equals(a, b));
+```
+
+Output:
+
+```text
+false
+true
+```
+
+---
+
+## Question 14
+
+```java
+int[] arr = new int[3];
+
+System.out.println(arr[3]);
+```
+
+Result: ArrayIndexOutOfBoundsException.
+
+---
+
+## Question 15
+
+```java
+Object[] arr = new String[2];
+
+arr[0] = 100;
+```
+
+Result: ArrayStoreException.
+
+---
+
+## Question 16
+
+```java
+int[][] a = {{1, 2}, {3, 4}};
+
+int[][] b = a.clone();
+
+b[0][0] = 100;
+
+System.out.println(a[0][0]);
+```
+
+Output: 100
+
+Explanation: Outer array copying is shallow.
+
+---
+
+## Question 17
+
+```java
+int[] arr = {10, 20, 30};
+
+for (int value : arr) {
+
+    value *= 2;
+}
+
+System.out.println(java.util.Arrays.toString(arr));
+```
+
+Output: [10, 20, 30]
+
+---
+
+## Question 18
+
+```java
+int[] arr = {10, 20, 30};
+
+System.out.println(
+        java.util.Arrays.binarySearch(arr, 25)
+);
+```
+
+Output: -3
+
+---
+
+## Question 19
+
+```java
+int[] arr = {1, 2, 3};
+
+System.out.println(
+        java.util.Arrays.asList(arr).size()
+);
+```
+
+Output: 1
+
+---
+
+## Question 20
+
+```java
+String text = "😀";
+
+System.out.println(text.length());
+
+System.out.println(
+        text.codePointCount(0, text.length())
+);
+```
+
+Output:
+
+```text
+2
+1
+```
+
+---
+
+# PART 9: COMMON MISTAKES AND BEST PRACTICES
+
+| Common Mistake | Correct Approach |
+|---|---|
+| Comparing Strings using == | Use equals() |
+| Calling equals() on null | Use Objects.equals() or null checks |
+| Ignoring String method return value | Assign or use the returned result |
+| Repeated String concatenation in loops | Use StringBuilder |
+| Using StringBuffer unnecessarily | Use local StringBuilder |
+| Assuming char equals visible character | Understand Unicode code points |
+| Using unspecified byte encoding | Specify StandardCharsets.UTF_8 |
+| Using split(".") for literal periods | Use split("\\.") |
+| Assuming split preserves trailing empty values | Use a negative limit |
+| Accessing arr[arr.length] | Use indexes below length |
+| Calling arr.length() | Use arr.length |
+| Assuming array assignment copies data | Use clone() or copyOf() |
+| Assuming multidimensional clone is deep | Copy each relevant inner array |
+| Binary search on unsorted data | Sort first |
+| Using Arrays.asList(int[]) for boxing | Use Arrays.stream().boxed() |
+| Ignoring empty arrays | Validate input before accessing arr[0] |
+| Using int for potentially large sums | Use long where appropriate |
+| Using double for money | Use BigDecimal |
+| Building SQL with untrusted String concatenation | Use parameterized queries |
+| Storing plaintext passwords | Use secure password hashing |
+
+---
+
+# PART 10: JAVA VERSION FEATURES
+
+| Java Version | String and Array Related Features |
+|---|---|
+| Java 1.0 | String, StringBuffer, arrays |
+| Java 5 | StringBuilder, enhanced for loop |
+| Java 7 | String support in switch |
+| Java 8 | StringJoiner, String.join(), streams |
+| Java 9 | Compact Strings, Arrays.compare(), Arrays.mismatch(), invokedynamic concatenation |
+| Java 11 | isBlank(), strip(), lines(), repeat() |
+| Java 12 | indent(), transform(), StringBuilder.compareTo() |
+| Java 15 | Text blocks, formatted(), stripIndent(), translateEscapes() |
+| Java 21 | StringBuilder.repeat(), StringBuffer.repeat(), additional String search and splitting overloads |
+
+---
+
+# PART 11: PRACTICE ASSIGNMENTS
+
+## Beginner Level
+
+1. Reverse a String.
+2. Check palindrome.
+3. Count vowels and consonants.
+4. Count digits in a String.
+5. Remove whitespace.
+6. Find character frequency.
+7. Find maximum array element.
+8. Find minimum array element.
+9. Calculate array sum.
+10. Reverse an array.
+
+## Intermediate Level
+
+11. Check anagram.
+12. Find duplicate characters.
+13. Find first non-repeating character.
+14. Reverse sentence words.
+15. Find longest common prefix.
+16. Find second largest element.
+17. Remove array duplicates.
+18. Merge sorted arrays.
+19. Implement binary search.
+20. Rotate array by K positions.
+
+## Advanced Level
+
+21. Longest substring without repeating characters.
+22. Longest palindromic substring.
+23. Minimum window substring.
+24. Group anagrams.
+25. Implement KMP substring searching.
+26. Maximum subarray sum.
+27. Product of array except self.
+28. Three Sum.
+29. Trapping Rain Water.
+30. Merge overlapping intervals.
+31. Search in rotated sorted array.
+32. Find median of two sorted arrays.
+33. Implement heap sort.
+34. Implement radix sort.
+35. Maximum product subarray.
+36. Find subarray sum equal to K.
+37. Container With Most Water.
+38. Rotate matrix by 90 degrees.
+39. Spiral matrix traversal.
+40. Set matrix zeros.
+
+---
+
+# PART 12: SELF-ASSESSMENT (100 MARKS)
+
+| Section | Marks |
+|---|---:|
+| String fundamentals | 10 |
+| String memory and immutability | 10 |
+| String methods | 10 |
+| StringBuilder and StringBuffer | 10 |
+| Regex and text processing | 5 |
+| Array fundamentals | 10 |
+| Arrays utility methods | 10 |
+| Searching and sorting | 10 |
+| DSA techniques | 10 |
+| Practical coding | 10 |
+| Project-based explanation | 5 |
+| Total | 100 |
+
+## Performance Levels
+
+| Score | Preparation Level |
+|---|---|
+| 90-100 | Excellent |
+| 75-89 | Strong |
+| 60-74 | Intermediate |
+| 40-59 | Needs revision |
+| Below 40 | Revisit fundamentals |
+
+---
+
+# PART 13: REVISION CHECKLIST
+
+## String Fundamentals
+
+- [ ] String definition
+- [ ] String characteristics
+- [ ] String creation methods
+- [ ] String literal
+- [ ] new String()
+- [ ] String Constant Pool
+- [ ] intern()
+- [ ] String immutability
+- [ ] String memory management
+- [ ] Compact Strings
+- [ ] UTF-16 and Unicode
+- [ ] String hashCode()
+- [ ] Compile-time concatenation
+- [ ] Runtime concatenation
+
+## String Comparison
+
+- [ ] ==
+- [ ] equals()
+- [ ] equalsIgnoreCase()
+- [ ] compareTo()
+- [ ] compareToIgnoreCase()
+- [ ] contentEquals()
+- [ ] Objects.equals()
+
+## String Methods
+
+- [ ] length()
+- [ ] charAt()
+- [ ] substring()
+- [ ] subSequence()
+- [ ] concat()
+- [ ] contains()
+- [ ] startsWith()
+- [ ] endsWith()
+- [ ] indexOf()
+- [ ] lastIndexOf()
+- [ ] toUpperCase()
+- [ ] toLowerCase()
+- [ ] trim()
+- [ ] strip()
+- [ ] stripLeading()
+- [ ] stripTrailing()
+- [ ] isEmpty()
+- [ ] isBlank()
+- [ ] replace()
+- [ ] replaceAll()
+- [ ] replaceFirst()
+- [ ] split()
+- [ ] matches()
+- [ ] toCharArray()
+- [ ] getBytes()
+- [ ] getChars()
+- [ ] valueOf()
+- [ ] copyValueOf()
+- [ ] join()
+- [ ] repeat()
+- [ ] lines()
+- [ ] chars()
+- [ ] codePoints()
+- [ ] codePointAt()
+- [ ] codePointCount()
+- [ ] hashCode()
+- [ ] intern()
+- [ ] format()
+- [ ] formatted()
+- [ ] regionMatches()
+- [ ] transform()
+- [ ] indent()
+- [ ] stripIndent()
+- [ ] translateEscapes()
+
+## StringBuilder and StringBuffer
+
+- [ ] Mutable character sequences
+- [ ] Constructors
+- [ ] Default capacity
+- [ ] Capacity growth
+- [ ] length() vs capacity()
+- [ ] append()
+- [ ] insert()
+- [ ] replace()
+- [ ] delete()
+- [ ] deleteCharAt()
+- [ ] reverse()
+- [ ] setCharAt()
+- [ ] setLength()
+- [ ] ensureCapacity()
+- [ ] trimToSize()
+- [ ] substring()
+- [ ] indexOf()
+- [ ] lastIndexOf()
+- [ ] appendCodePoint()
+- [ ] repeat()
+- [ ] toString()
+- [ ] Thread safety
+- [ ] String vs StringBuilder vs StringBuffer
+
+## Text Processing
+
+- [ ] StringTokenizer
+- [ ] StringJoiner
+- [ ] Collectors.joining()
+- [ ] Regular expressions
+- [ ] Pattern class
+- [ ] Matcher class
+- [ ] Email format validation
+- [ ] Mobile format validation
+- [ ] String formatting
+- [ ] Text blocks
+
+## Array Fundamentals
+
+- [ ] Array definition
+- [ ] Declaration
+- [ ] Initialization
+- [ ] Default values
+- [ ] Array memory management
+- [ ] Primitive arrays
+- [ ] Reference arrays
+- [ ] One-dimensional arrays
+- [ ] Two-dimensional arrays
+- [ ] Multidimensional arrays
+- [ ] Jagged arrays
+- [ ] Object arrays
+- [ ] Array traversal
+- [ ] Array covariance
+- [ ] ArrayStoreException
+- [ ] ArrayIndexOutOfBoundsException
+- [ ] NegativeArraySizeException
+
+## Array Copying
+
+- [ ] Reference assignment
+- [ ] clone()
+- [ ] Arrays.copyOf()
+- [ ] Arrays.copyOfRange()
+- [ ] System.arraycopy()
+- [ ] Shallow copy
+- [ ] Deep copy
+
+## Arrays Utility Class
+
+- [ ] sort()
+- [ ] parallelSort()
+- [ ] binarySearch()
+- [ ] equals()
+- [ ] deepEquals()
+- [ ] compare()
+- [ ] compareUnsigned()
+- [ ] mismatch()
+- [ ] fill()
+- [ ] copyOf()
+- [ ] copyOfRange()
+- [ ] toString()
+- [ ] deepToString()
+- [ ] hashCode()
+- [ ] deepHashCode()
+- [ ] asList()
+- [ ] stream()
+- [ ] spliterator()
+- [ ] setAll()
+- [ ] parallelSetAll()
+- [ ] parallelPrefix()
+
+## Searching and Sorting
+
+- [ ] Linear search
+- [ ] Binary search
+- [ ] Bubble sort
+- [ ] Selection sort
+- [ ] Insertion sort
+- [ ] Merge sort
+- [ ] Quick sort
+- [ ] Counting sort
+- [ ] Heap sort concepts
+- [ ] Stable sorting
+- [ ] In-place sorting
+- [ ] Time complexity
+- [ ] Space complexity
+
+## DSA Techniques
+
+- [ ] Two pointers
+- [ ] Fixed sliding window
+- [ ] Variable sliding window
+- [ ] Prefix sum
+- [ ] Kadane's algorithm
+- [ ] Hashing
+- [ ] Boyer-Moore voting
+- [ ] Dutch National Flag algorithm
+- [ ] XOR technique
+- [ ] Matrix operations
+
+## Interview Preparation
+
+- [ ] Complete all 50 coding programs
+- [ ] Practice searching and sorting implementations
+- [ ] Revise all 100 interview questions
+- [ ] Solve 20 tricky output questions
+- [ ] Complete 40 practice assignments
+- [ ] Explain time and space complexity
+- [ ] Explain Strings in Medi-Connect
+- [ ] Explain Strings in PeopleDesk
+- [ ] Explain arrays in Event Ticket Booking System
+- [ ] Complete 100-mark self-assessment
+
+---
+
+# Interview Answer Strategy
+
+For every technical question, explain:
+
+1. Definition
+2. Purpose
+3. Internal working
+4. Syntax
+5. Practical Java example
+6. Advantages and limitations
+7. Time and space complexity, where relevant
+8. Real-world project application
+
+## Sample Interview Answer
+
+Question: What is the difference between String, StringBuilder and StringBuffer?
+
+Answer:
+
+String is an immutable class used to represent fixed text. Its contents cannot change after creation.
+
+StringBuilder is a mutable character sequence used for efficient text construction, especially when performing repeated modifications.
+
+StringBuffer is also mutable but provides synchronization for its operations.
+
+In my Java full-stack projects, I use String for user information, search keywords and API data. I use StringBuilder when constructing larger reports or dynamic messages.
+
+StringBuffer is useful when a mutable character buffer genuinely needs to be shared between threads.
+
+---
+
+# Module 3 Summary
+
+This module covers:
+
+- String fundamentals
+- String internal working
+- String Constant Pool
+- String immutability
+- String memory management
+- Important String methods
+- StringBuilder
+- StringBuffer
+- StringTokenizer
+- StringJoiner
+- Regular expressions
+- String formatting
+- Text blocks
+- Array fundamentals
+- Array internal working
+- Multidimensional arrays
+- Jagged arrays
+- Arrays utility methods
+- Searching algorithms
+- Sorting algorithms
+- Two pointer technique
+- Sliding window technique
+- Prefix sum
+- Kadane's algorithm
+- Hashing
+- 50 standalone coding programs
+- 100 interview questions and answers
+- 20 tricky output-based questions
+- 40 practice assignments
+- Spring Boot project examples
+- Complete revision checklist
+
+---
+
+# Next Module
+
+## Module 4: Exception Handling in Java
+
+Upcoming Topics:
+
+- Introduction to exceptions
+- Exception hierarchy
+- Throwable class
+- Error vs Exception
+- Checked exceptions
+- Unchecked exceptions
+- RuntimeException
+- try keyword
+- catch keyword
+- finally keyword
+- throw keyword
+- throws keyword
+- Multiple catch blocks
+- Multi-catch
+- Nested try blocks
+- Exception propagation
+- Custom exceptions
+- Try-with-resources
+- Suppressed exceptions
+- Exception chaining
+- Exception handling best practices
+- Spring Boot global exception handling
+- @ControllerAdvice
+- @RestControllerAdvice
+- @ExceptionHandler
+- ResponseEntity
+- ProblemDetail
+- REST API error responses
+- Practical coding programs
+- 100 interview questions and answers
+- Project-based examples
+- Revision checklist
+
+---
+
+# End of Module 3
